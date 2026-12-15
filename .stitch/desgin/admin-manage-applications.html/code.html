@@ -1,0 +1,749 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Applications — BIIT Job Fair</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#001539',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#102A56',
+        'light-on-primary-container': '#D8E2FF',
+        'light-secondary': '#0051D5',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DBE1FF',
+        'light-on-secondary-container': '#00174B',
+        'light-tertiary': '#291000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#482000',
+        'light-on-tertiary-container': '#FFDCC6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#191C1E',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#D8DADC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F9FB',
+        'light-surface-container': '#EFF1F3',
+        'light-surface-container-high': '#E6E8EA',
+        'light-surface-container-highest': '#E0E3E5',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E1E2EC',
+        'light-on-surface-variant': '#44474F',
+        'light-outline': '#747780',
+        'light-outline-variant': '#C4C6D0',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EFF1F3',
+        'light-inverse-primary': '#B0C6FC',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B0C6FC',
+        'dark-on-primary': '#162F5B',
+        'dark-primary-container': '#102A56',
+        'dark-on-primary-container': '#D8E2FF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#002A78',
+        'dark-secondary-container': '#0053DB',
+        'dark-on-secondary-container': '#DBE1FF',
+        'dark-tertiary': '#FDB789',
+        'dark-on-tertiary': '#4F2503',
+        'dark-tertiary-container': '#482000',
+        'dark-on-tertiary-container': '#FFDCC6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101415',
+        'dark-on-background': '#E0E3E5',
+        'dark-surface': '#101415',
+        'dark-surface-dim': '#101415',
+        'dark-surface-bright': '#363A3B',
+        'dark-surface-container-lowest': '#0B0F10',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#272A2C',
+        'dark-surface-container-highest': '#323537',
+        'dark-on-surface': '#E0E3E5',
+        'dark-surface-variant': '#44474F',
+        'dark-on-surface-variant': '#C4C6D0',
+        'dark-outline': '#8E909A',
+        'dark-outline-variant': '#44474F',
+        'dark-inverse-surface': '#E0E3E5',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#485E8D',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-surface-container-low" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Desktop Sidebar -->
+    <aside aria-label="Admin navigation" class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 min-h-[1024px] bg-light-surface border-r border-light-outline-variant justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg p-gutter-md">
+        <!-- Brand -->
+        <a href="../screens/biit-job-fair-landing/BiitJobFairLanding.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary">
+          <span class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">school</span>
+          </span>
+          <span class="font-headline text-headline-sm text-light-primary tracking-tight" data-design-text-token="headline-sm">BIIT JOB FAIR</span>
+        </a>
+
+        <!-- Nav Links -->
+        <nav class="flex flex-col gap-gutter-xs">
+          <a href="admin-dashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-md">Dashboard</span>
+          </a>
+          <a href="admin-manage-students.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">school</span>
+            <span data-design-text-token="label-md">Manage Students</span>
+          </a>
+          <a href="admin-manage-companies.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">apartment</span>
+            <span data-design-text-token="label-md">Manage Companies</span>
+          </a>
+          <a href="admin-manage-jobs.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">work</span>
+            <span data-design-text-token="label-md">Manage Jobs</span>
+          </a>
+          <a href="#manage-applications" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">assignment</span>
+            <span data-design-text-token="label-md">Applications</span>
+          </a>
+          <a href="#interviews" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">event</span>
+            <span data-design-text-token="label-md">Interviews</span>
+          </a>
+          <a href="#reports" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-md">Reports</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-md">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Logout -->
+      <div class="p-gutter-md border-t border-light-outline-variant">
+        <a href="../screens/biit-job-fair-landing/BiitJobFairLanding.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-error-container hover:text-light-on-error-container font-label text-label-md transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Navbar -->
+      <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+        <div class="px-gutter-md sm:px-gutter-lg lg:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <!-- Mobile Sidebar Toggle -->
+            <button id="sidebar-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation sidebar" aria-expanded="false" aria-controls="mobile-sidebar" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary shrink-0">
+              <span id="sidebar-toggle-icon" class="material-symbols-outlined text-headline-sm" aria-hidden="true">menu</span>
+            </button>
+
+            <div class="min-w-0">
+              <span class="font-headline text-headline-sm text-light-primary truncate block" data-design-text-token="headline-sm">Manage Applications</span>
+            </div>
+          </div>
+
+          <!-- Header Actions: Notification + Admin Profile Menu -->
+          <div class="flex items-center gap-gutter-sm sm:gap-gutter-md shrink-0">
+            <button type="button" aria-label="View system notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">notifications</span>
+              <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-light-secondary" aria-hidden="true"></span>
+            </button>
+
+            <div class="relative">
+              <button id="profile-menu-btn" type="button" aria-expanded="false" aria-controls="profile-dropdown" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded bg-light-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary transition-colors duration-state-change ease-state-change">
+                <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-label-md shrink-0">AD</span>
+                <span class="hidden sm:flex flex-col items-start text-left">
+                  <span class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Dr. Tariq Mehmood</span>
+                  <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Portal Administrator</span>
+                </span>
+                <span class="material-symbols-outlined text-body-lg text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+              </button>
+
+              <div id="profile-dropdown" hidden class="absolute right-0 mt-2 w-48 rounded-md bg-light-surface border border-light-outline-variant shadow-md py-1 z-40">
+                <a href="admin-dashboard.html" class="block px-gutter-md py-2 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low">Admin Dashboard</a>
+                <a href="#settings" class="block px-gutter-md py-2 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low">Settings</a>
+                <div class="my-1 border-t border-light-outline-variant"></div>
+                <a href="../screens/biit-job-fair-landing/BiitJobFairLanding.html" class="block px-gutter-md py-2 font-body text-body-sm text-light-error hover:bg-light-error-container">Logout</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Drawer Navigation -->
+        <div id="mobile-sidebar" hidden class="lg:hidden border-t border-light-outline-variant bg-light-surface px-gutter-md py-gutter-md">
+          <nav aria-label="Mobile admin navigation" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-xs">
+            <a href="admin-dashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">dashboard</span>
+              <span>Dashboard</span>
+            </a>
+            <a href="admin-manage-students.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">school</span>
+              <span>Manage Students</span>
+            </a>
+            <a href="admin-manage-companies.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">apartment</span>
+              <span>Manage Companies</span>
+            </a>
+            <a href="admin-manage-jobs.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">work</span>
+              <span>Manage Jobs</span>
+            </a>
+            <a href="#manage-applications" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">assignment</span>
+              <span>Applications</span>
+            </a>
+            <a href="#interviews" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">event</span>
+              <span>Interviews</span>
+            </a>
+            <a href="#reports" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">bar_chart</span>
+              <span>Reports</span>
+            </a>
+            <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">settings</span>
+              <span>Settings</span>
+            </a>
+            <a href="../screens/biit-job-fair-landing/BiitJobFairLanding.html" class="sm:col-span-2 flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-error hover:bg-light-error-container font-label text-label-md border-t border-light-outline-variant mt-gutter-xs pt-gutter-sm">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">logout</span>
+              <span>Logout</span>
+            </a>
+          </nav>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main id="manage-applications" class="flex-1 p-gutter-md sm:p-gutter-lg max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+
+        <!-- Page Heading -->
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-light-primary" data-design-text-token="headline-lg">Manage Applications</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Track student job applications across employers, inspect candidate details, and update authorized application statuses.</p>
+        </div>
+
+        <!-- Statistics Cards (Total, Pending, Accepted, Rejected) -->
+        <section aria-label="Application statistics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Total Applications</span>
+              <span class="w-10 h-10 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">assignment</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-display text-headline-lg-mobile md:text-headline-lg text-light-primary tabular-nums" data-design-text-token="headline-lg">3,842</span>
+              <span class="font-body text-body-sm text-light-secondary tabular-nums" data-design-text-token="body-sm">+142 this week</span>
+            </div>
+          </div>
+
+          <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Pending Applications</span>
+              <span class="w-10 h-10 rounded bg-light-surface-container text-light-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">hourglass_top</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-display text-headline-lg-mobile md:text-headline-lg text-light-primary tabular-nums" data-design-text-token="headline-lg">1,124</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">In review</span>
+            </div>
+          </div>
+
+          <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Accepted Applications</span>
+              <span class="w-10 h-10 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">check_circle</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-display text-headline-lg-mobile md:text-headline-lg text-light-primary tabular-nums" data-design-text-token="headline-lg">1,896</span>
+              <span class="font-body text-body-sm text-light-secondary tabular-nums" data-design-text-token="body-sm">49.3% rate</span>
+            </div>
+          </div>
+
+          <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Rejected Applications</span>
+              <span class="w-10 h-10 rounded bg-light-error-container text-light-on-error-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">cancel</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-display text-headline-lg-mobile md:text-headline-lg text-light-primary tabular-nums" data-design-text-token="headline-lg">822</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Closed</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Search & Filters (Student, Company, Job, Status) -->
+        <section aria-label="Search and filter applications" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md sm:p-gutter-lg flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+          <div class="relative flex-1 flex items-center">
+            <span class="material-symbols-outlined text-body-lg text-light-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+            <input id="app-search-input" type="search" placeholder="Search by student name, registration number, company, or job" aria-label="Search by student name, registration number, company, or job" class="w-full pl-11 pr-gutter-md py-2.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant/70 focus:border-light-secondary focus:ring-1 focus:ring-light-secondary transition-colors duration-state-change ease-state-change">
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <select id="company-filter" aria-label="Filter by company" class="px-gutter-md py-2 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-sm focus:border-light-secondary focus:ring-1 focus:ring-light-secondary">
+              <option value="all">All Companies</option>
+              <option value="Systems Limited">Systems Limited</option>
+              <option value="Netsol Technologies">Netsol Technologies</option>
+              <option value="Arbisoft">Arbisoft</option>
+              <option value="10Pearls Pakistan">10Pearls Pakistan</option>
+            </select>
+
+            <select id="job-filter" aria-label="Filter by job" class="px-gutter-md py-2 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-sm focus:border-light-secondary focus:ring-1 focus:ring-light-secondary">
+              <option value="all">All Jobs</option>
+              <option value="Associate Software Engineer">Associate Software Engineer</option>
+              <option value="Java Backend Intern">Java Backend Intern</option>
+              <option value="Junior ML Engineer">Junior ML Engineer</option>
+              <option value="Cloud DevOps Apprentice">Cloud DevOps Apprentice</option>
+              <option value="QA Automation Trainee">QA Automation Trainee</option>
+            </select>
+
+            <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Filter by application status">
+              <button type="button" data-filter-btn="all" class="px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm">All</button>
+              <button type="button" data-filter-btn="pending" class="px-gutter-md py-2 rounded bg-light-surface border border-light-outline-variant text-light-on-surface-variant hover:text-light-primary font-label text-label-sm">Pending</button>
+              <button type="button" data-filter-btn="accepted" class="px-gutter-md py-2 rounded bg-light-surface border border-light-outline-variant text-light-on-surface-variant hover:text-light-primary font-label text-label-sm">Accepted</button>
+              <button type="button" data-filter-btn="rejected" class="px-gutter-md py-2 rounded bg-light-surface border border-light-outline-variant text-light-on-surface-variant hover:text-light-primary font-label text-label-sm">Rejected</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Applications Management Table -->
+        <section aria-label="Applications directory" class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <th scope="col" class="px-2.5 py-3 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Student Name</th>
+                  <th scope="col" class="px-2.5 py-3 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Reg. Number</th>
+                  <th scope="col" class="px-2.5 py-3 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Company Name</th>
+                  <th scope="col" class="px-2.5 py-3 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Job Title</th>
+                  <th scope="col" class="px-2.5 py-3 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Applied Date</th>
+                  <th scope="col" class="px-2.5 py-3 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Status</th>
+                  <th scope="col" class="px-2.5 py-3 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="applications-table-body" class="divide-y divide-light-outline-variant/60">
+                <tr data-app-row data-status="pending" data-company="Systems Limited" data-job="Associate Software Engineer" data-search="ayesha khan 22-arid-4102 systems limited associate software engineer" data-student="Ayesha Khan" data-reg="22-ARID-4102" data-dept="BS Software Engineering · 8th Semester" data-email="ayesha.khan@biit.edu.pk" data-cgpa="3.78 / 4.00" data-jobtype="Full-time · Islamabad" data-date="Dec 13, 2026" data-note="Submitted updated React/TypeScript portfolio and FYP summary." class="hover:bg-light-surface-container-low/60 transition-colors">
+                  <td class="px-2.5 py-3.5 font-label text-label-md text-light-primary">Ayesha Khan</td>
+                  <td class="px-2.5 py-3.5 font-mono text-label-sm text-light-on-surface tabular-nums whitespace-nowrap">22-ARID-4102</td>
+                  <td class="px-2.5 py-3.5 font-body text-body-sm text-light-on-surface">Systems Limited</td>
+                  <td class="px-2.5 py-3.5 font-body text-body-sm text-light-on-surface-variant">Associate Software Engineer</td>
+                  <td class="px-2.5 py-3.5 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">Dec 13, 2026</td>
+                  <td class="px-2.5 py-3.5 whitespace-nowrap">
+                    <span data-status-badge class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Pending</span>
+                  </td>
+                  <td class="px-2.5 py-3.5 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center justify-end gap-1">
+                      <button type="button" data-view-btn aria-label="View application details" class="px-2 py-1 rounded bg-light-surface border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-low">View</button>
+                      <button type="button" data-accept-btn class="px-2 py-1 rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm hover:opacity-90">Accept</button>
+                      <button type="button" data-reject-btn class="px-2 py-1 rounded text-light-error hover:bg-light-error-container font-label text-label-sm">Reject</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-app-row data-status="accepted" data-company="Arbisoft" data-job="Junior ML Engineer" data-search="hamza tariq 22-arid-3891 arbisoft junior ml engineer" data-student="Hamza Tariq" data-reg="22-ARID-3891" data-dept="BS Computer Science · 8th Semester" data-email="hamza.tariq@biit.edu.pk" data-cgpa="3.64 / 4.00" data-jobtype="Full-time · Islamabad" data-date="Dec 12, 2026" data-note="Shortlisted and accepted for technical interview round." class="hover:bg-light-surface-container-low/60 transition-colors">
+                  <td class="px-2.5 py-3.5 font-label text-label-md text-light-primary">Hamza Tariq</td>
+                  <td class="px-2.5 py-3.5 font-mono text-label-sm text-light-on-surface tabular-nums whitespace-nowrap">22-ARID-3891</td>
+                  <td class="px-2.5 py-3.5 font-body text-body-sm text-light-on-surface">Arbisoft</td>
+                  <td class="px-2.5 py-3.5 font-body text-body-sm text-light-on-surface-variant">Junior ML Engineer</td>
+                  <td class="px-2.5 py-3.5 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">Dec 12, 2026</td>
+                  <td class="px-2.5 py-3.5 whitespace-nowrap">
+                    <span data-status-badge class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Accepted</span>
+                  </td>
+                  <td class="px-2.5 py-3.5 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center justify-end gap-1">
+                      <button type="button" data-view-btn aria-label="View application details" class="px-2 py-1 rounded bg-light-surface border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-low">View</button>
+                      <button type="button" data-reject-btn class="px-2 py-1 rounded text-light-error hover:bg-light-error-container font-label text-label-sm">Reject</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-app-row data-status="pending" data-company="Netsol Technologies" data-job="Java Backend Intern" data-search="sanaullah malik 23-arid-1045 netsol technologies java backend intern" data-student="Sanaullah Malik" data-reg="23-ARID-1045" data-dept="BS Artificial Intelligence · 7th Semester" data-email="sanaullah.malik@biit.edu.pk" data-cgpa="3.52 / 4.00" data-jobtype="Internship · Lahore" data-date="Dec 11, 2026" data-note="Spring Boot and SQL coursework verified by department coordinator." class="hover:bg-light-surface-container-low/60 transition-colors">
+                  <td class="px-2.5 py-3.5 font-label text-label-md text-light-primary">Sanaullah Malik</td>
+                  <td class="px-2.5 py-3.5 font-mono text-label-sm text-light-on-surface tabular-nums whitespace-nowrap">23-ARID-1045</td>
+                  <td class="px-2.5 py-3.5 font-body text-body-sm text-light-on-surface">Netsol Technologies</td>
+                  <td class="px-2.5 py-3.5 font-body text-body-sm text-light-on-surface-variant">Java Backend Intern</td>
+                  <td class="px-2.5 py-3.5 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">Dec 11, 2026</td>
+                  <td class="px-2.5 py-3.5 whitespace-nowrap">
+                    <span data-status-badge class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Pending</span>
+                  </td>
+                  <td class="px-2.5 py-3.5 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center justify-end gap-1">
+                      <button type="button" data-view-btn aria-label="View application details" class="px-2 py-1 rounded bg-light-surface border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-low">View</button>
+                      <button type="button" data-accept-btn class="px-2 py-1 rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm hover:opacity-90">Accept</button>
+                      <button type="button" data-reject-btn class="px-2 py-1 rounded text-light-error hover:bg-light-error-container font-label text-label-sm">Reject</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-app-row data-status="accepted" data-company="10Pearls Pakistan" data-job="Cloud DevOps Apprentice" data-search="zainab raza 22-arid-4210 10pearls pakistan cloud devops apprentice" data-student="Zainab Raza" data-reg="22-ARID-4210" data-dept="BS Data Science · 8th Semester" data-email="zainab.raza@biit.edu.pk" data-cgpa="3.85 / 4.00" data-jobtype="Internship · Karachi" data-date="Dec 10, 2026" data-note="AWS Cloud Practitioner certified; cleared initial screening." class="hover:bg-light-surface-container-low/60 transition-colors">
+                  <td class="px-2.5 py-3.5 font-label text-label-md text-light-primary">Zainab Raza</td>
+                  <td class="px-2.5 py-3.5 font-mono text-label-sm text-light-on-surface tabular-nums whitespace-nowrap">22-ARID-4210</td>
+                  <td class="px-2.5 py-3.5 font-body text-body-sm text-light-on-surface">10Pearls Pakistan</td>
+                  <td class="px-2.5 py-3.5 font-body text-body-sm text-light-on-surface-variant">Cloud DevOps Apprentice</td>
+                  <td class="px-2.5 py-3.5 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">Dec 10, 2026</td>
+                  <td class="px-2.5 py-3.5 whitespace-nowrap">
+                    <span data-status-badge class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Accepted</span>
+                  </td>
+                  <td class="px-2.5 py-3.5 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center justify-end gap-1">
+                      <button type="button" data-view-btn aria-label="View application details" class="px-2 py-1 rounded bg-light-surface border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-low">View</button>
+                      <button type="button" data-reject-btn class="px-2 py-1 rounded text-light-error hover:bg-light-error-container font-label text-label-sm">Reject</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-app-row data-status="rejected" data-company="Systems Limited" data-job="QA Automation Trainee" data-search="bilal ahmed 21-arid-2984 systems limited qa automation trainee" data-student="Bilal Ahmed" data-reg="21-ARID-2984" data-dept="BS Software Engineering · Graduated" data-email="bilal.ahmed@biit.edu.pk" data-cgpa="3.12 / 4.00" data-jobtype="Part-time · Rawalpindi" data-date="Dec 09, 2026" data-note="Role closed after cohort capacity was filled." class="hover:bg-light-surface-container-low/60 transition-colors">
+                  <td class="px-2.5 py-3.5 font-label text-label-md text-light-primary">Bilal Ahmed</td>
+                  <td class="px-2.5 py-3.5 font-mono text-label-sm text-light-on-surface tabular-nums whitespace-nowrap">21-ARID-2984</td>
+                  <td class="px-2.5 py-3.5 font-body text-body-sm text-light-on-surface">Systems Limited</td>
+                  <td class="px-2.5 py-3.5 font-body text-body-sm text-light-on-surface-variant">QA Automation Trainee</td>
+                  <td class="px-2.5 py-3.5 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">Dec 09, 2026</td>
+                  <td class="px-2.5 py-3.5 whitespace-nowrap">
+                    <span data-status-badge class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">Rejected</span>
+                  </td>
+                  <td class="px-2.5 py-3.5 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center justify-end gap-1">
+                      <button type="button" data-view-btn aria-label="View application details" class="px-2 py-1 rounded bg-light-surface border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-low">View</button>
+                      <button type="button" data-accept-btn class="px-2 py-1 rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm hover:opacity-90">Accept</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination -->
+          <nav aria-label="Applications pagination" class="px-gutter-md py-gutter-md border-t border-light-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <span id="pagination-summary" class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Showing 1–5 of 3,842 applications</span>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" disabled class="px-gutter-md py-1.5 rounded border border-light-outline-variant text-light-on-surface-variant/60 font-label text-label-sm cursor-not-allowed">Previous</button>
+              <button type="button" aria-current="page" class="w-8 h-8 rounded bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums">1</button>
+              <button type="button" class="w-8 h-8 rounded border border-light-outline-variant text-light-primary hover:bg-light-surface-container-low font-label text-label-sm tabular-nums">2</button>
+              <button type="button" class="w-8 h-8 rounded border border-light-outline-variant text-light-primary hover:bg-light-surface-container-low font-label text-label-sm tabular-nums">3</button>
+              <button type="button" class="px-gutter-md py-1.5 rounded border border-light-outline-variant text-light-primary hover:bg-light-surface-container-low font-label text-label-sm">Next</button>
+            </div>
+          </nav>
+        </section>
+
+        <!-- Complete Student & Job Application Details View Card -->
+        <section aria-labelledby="app-details-heading" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant/60">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-10 h-10 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">assignment_ind</span>
+              </span>
+              <div>
+                <h2 id="app-details-heading" class="font-headline text-headline-sm text-light-primary" data-design-text-token="headline-sm">Ayesha Khan — Associate Software Engineer</h2>
+                <p id="detail-subtitle" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Systems Limited · Applied Dec 13, 2026</p>
+              </div>
+            </div>
+            <span id="detail-status-pill" class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm self-start sm:self-auto">Pending</span>
+          </div>
+
+          <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+            <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant">
+              <dt class="font-label text-label-sm text-light-on-surface-variant">Student &amp; Reg. No.</dt>
+              <dd id="detail-student" class="font-label text-label-md text-light-primary pt-0.5">Ayesha Khan</dd>
+              <dd id="detail-reg" class="font-mono text-label-sm text-light-on-surface-variant tabular-nums pt-0.5">22-ARID-4102</dd>
+            </div>
+            <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant">
+              <dt class="font-label text-label-sm text-light-on-surface-variant">Academic Profile</dt>
+              <dd id="detail-dept" class="font-body text-body-sm text-light-primary pt-0.5">BS Software Engineering · 8th Semester</dd>
+              <dd id="detail-cgpa" class="font-mono text-label-sm text-light-secondary tabular-nums pt-0.5">CGPA 3.78 / 4.00</dd>
+            </div>
+            <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant">
+              <dt class="font-label text-label-sm text-light-on-surface-variant">Job &amp; Employer</dt>
+              <dd id="detail-job" class="font-label text-label-md text-light-primary pt-0.5">Associate Software Engineer</dd>
+              <dd id="detail-jobtype" class="font-body text-body-sm text-light-on-surface-variant pt-0.5">Full-time · Islamabad</dd>
+            </div>
+            <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant">
+              <dt class="font-label text-label-sm text-light-on-surface-variant">Contact &amp; Notes</dt>
+              <dd id="detail-email" class="font-body text-body-sm text-light-primary pt-0.5 truncate">ayesha.khan@biit.edu.pk</dd>
+              <dd id="detail-note" class="font-body text-label-sm text-light-on-surface-variant pt-0.5">Submitted updated React/TypeScript portfolio and FYP summary.</dd>
+            </div>
+          </dl>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <!-- Confirmation Dialog Modal (Status Changes) -->
+  <div id="confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-title" class="fixed inset-0 z-50 bg-light-primary/40 flex items-center justify-center p-gutter-md">
+    <div class="bg-light-surface border border-light-outline-variant rounded-md max-w-md w-full p-gutter-lg flex flex-col gap-gutter-md shadow-lg">
+      <div class="flex items-start gap-gutter-sm">
+        <span class="w-10 h-10 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">help</span>
+        </span>
+        <div>
+          <h2 id="confirm-title" class="font-headline text-headline-sm text-light-primary">Confirm Status Update</h2>
+          <p id="confirm-message" class="font-body text-body-sm text-light-on-surface-variant pt-1"></p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/60">
+        <button id="confirm-cancel-btn" type="button" class="px-gutter-md py-2 rounded border border-light-outline-variant text-light-primary font-label text-label-md hover:bg-light-surface-container-low">Cancel</button>
+        <button id="confirm-proceed-btn" type="button" class="px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var toggleBtn = document.getElementById('sidebar-toggle-btn');
+      var mobileSidebar = document.getElementById('mobile-sidebar');
+      var toggleIcon = document.getElementById('sidebar-toggle-icon');
+
+      if (toggleBtn && mobileSidebar && toggleIcon) {
+        toggleBtn.addEventListener('click', function () {
+          var isHidden = mobileSidebar.hasAttribute('hidden');
+          if (isHidden) {
+            mobileSidebar.removeAttribute('hidden');
+            toggleBtn.setAttribute('aria-expanded', 'true');
+            toggleIcon.textContent = 'close';
+          } else {
+            mobileSidebar.setAttribute('hidden', '');
+            toggleBtn.setAttribute('aria-expanded', 'false');
+            toggleIcon.textContent = 'menu';
+          }
+        });
+      }
+
+      var profileBtn = document.getElementById('profile-menu-btn');
+      var profileDropdown = document.getElementById('profile-dropdown');
+      if (profileBtn && profileDropdown) {
+        profileBtn.addEventListener('click', function () {
+          var isHidden = profileDropdown.hasAttribute('hidden');
+          if (isHidden) {
+            profileDropdown.removeAttribute('hidden');
+            profileBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            profileDropdown.setAttribute('hidden', '');
+            profileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var activeStatus = 'all';
+      var searchInput = document.getElementById('app-search-input');
+      var companyFilter = document.getElementById('company-filter');
+      var jobFilter = document.getElementById('job-filter');
+      var filterBtns = document.querySelectorAll('[data-filter-btn]');
+      var rows = Array.prototype.slice.call(document.querySelectorAll('[data-app-row]'));
+
+      function applyFilters() {
+        var q = (searchInput.value || '').trim().toLowerCase();
+        var comp = companyFilter.value;
+        var job = jobFilter.value;
+        rows.forEach(function (row) {
+          var status = row.getAttribute('data-status');
+          var rowComp = row.getAttribute('data-company');
+          var rowJob = row.getAttribute('data-job');
+          var search = row.getAttribute('data-search') || '';
+          var matchStatus = activeStatus === 'all' || status === activeStatus;
+          var matchComp = comp === 'all' || rowComp === comp;
+          var matchJob = job === 'all' || rowJob === job;
+          var matchSearch = !q || search.indexOf(q) !== -1;
+          if (matchStatus && matchComp && matchJob && matchSearch) row.removeAttribute('hidden');
+          else row.setAttribute('hidden', '');
+        });
+      }
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeStatus = btn.getAttribute('data-filter-btn');
+          filterBtns.forEach(function (b) {
+            b.classList.remove('bg-light-primary', 'text-light-on-primary');
+            b.classList.add('bg-light-surface', 'border', 'border-light-outline-variant', 'text-light-on-surface-variant');
+          });
+          btn.classList.remove('bg-light-surface', 'border', 'border-light-outline-variant', 'text-light-on-surface-variant');
+          btn.classList.add('bg-light-primary', 'text-light-on-primary');
+          applyFilters();
+        });
+      });
+
+      if (searchInput) searchInput.addEventListener('input', applyFilters);
+      if (companyFilter) companyFilter.addEventListener('change', applyFilters);
+      if (jobFilter) jobFilter.addEventListener('change', applyFilters);
+
+      function showApplicationDetails(row) {
+        document.getElementById('app-details-heading').textContent = row.getAttribute('data-student') + ' — ' + row.getAttribute('data-job');
+        document.getElementById('detail-subtitle').textContent = row.getAttribute('data-company') + ' · Applied ' + row.getAttribute('data-date');
+        document.getElementById('detail-student').textContent = row.getAttribute('data-student');
+        document.getElementById('detail-reg').textContent = row.getAttribute('data-reg');
+        document.getElementById('detail-dept').textContent = row.getAttribute('data-dept');
+        document.getElementById('detail-cgpa').textContent = 'CGPA ' + row.getAttribute('data-cgpa');
+        document.getElementById('detail-job').textContent = row.getAttribute('data-job');
+        document.getElementById('detail-jobtype').textContent = row.getAttribute('data-jobtype');
+        document.getElementById('detail-email').textContent = row.getAttribute('data-email');
+        document.getElementById('detail-note').textContent = row.getAttribute('data-note');
+
+        var st = row.getAttribute('data-status');
+        var pill = document.getElementById('detail-status-pill');
+        pill.textContent = st.charAt(0).toUpperCase() + st.slice(1);
+        if (st === 'accepted') {
+          pill.className = 'px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm self-start sm:self-auto';
+        } else if (st === 'rejected') {
+          pill.className = 'px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm self-start sm:self-auto';
+        } else {
+          pill.className = 'px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm self-start sm:self-auto';
+        }
+      }
+
+      var confirmModal = document.getElementById('confirm-modal');
+      var confirmTitle = document.getElementById('confirm-title');
+      var confirmMsg = document.getElementById('confirm-message');
+      var confirmProceed = document.getElementById('confirm-proceed-btn');
+      var pendingActionRow = null;
+      var pendingActionType = null;
+
+      function openConfirmModal(row, type) {
+        pendingActionRow = row;
+        pendingActionType = type;
+        var student = row.getAttribute('data-student');
+        var job = row.getAttribute('data-job');
+        if (type === 'accept') {
+          confirmTitle.textContent = 'Accept Application';
+          confirmMsg.textContent = 'Mark ' + student + '\'s application for "' + job + '" as Accepted?';
+          confirmProceed.textContent = 'Accept Application';
+          confirmProceed.className = 'px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container';
+        } else {
+          confirmTitle.textContent = 'Reject Application';
+          confirmMsg.textContent = 'Mark ' + student + '\'s application for "' + job + '" as Rejected?';
+          confirmProceed.textContent = 'Reject Application';
+          confirmProceed.className = 'px-gutter-md py-2 rounded bg-light-error text-light-on-error font-label text-label-md hover:opacity-90';
+        }
+        confirmModal.removeAttribute('hidden');
+      }
+
+      document.getElementById('applications-table-body').addEventListener('click', function (e) {
+        var btn = e.target.closest('button');
+        if (!btn) return;
+        var row = btn.closest('[data-app-row]');
+        if (!row) return;
+        if (btn.hasAttribute('data-view-btn')) showApplicationDetails(row);
+        else if (btn.hasAttribute('data-accept-btn')) openConfirmModal(row, 'accept');
+        else if (btn.hasAttribute('data-reject-btn')) openConfirmModal(row, 'reject');
+      });
+
+      document.getElementById('confirm-cancel-btn').addEventListener('click', function () {
+        confirmModal.setAttribute('hidden', '');
+      });
+
+      confirmProceed.addEventListener('click', function () {
+        if (pendingActionRow) {
+          var badge = pendingActionRow.querySelector('[data-status-badge]');
+          if (pendingActionType === 'accept') {
+            pendingActionRow.setAttribute('data-status', 'accepted');
+            badge.textContent = 'Accepted';
+            badge.className = 'inline-flex items-center px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm';
+          } else {
+            pendingActionRow.setAttribute('data-status', 'rejected');
+            badge.textContent = 'Rejected';
+            badge.className = 'inline-flex items-center px-2 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm';
+          }
+          showApplicationDetails(pendingActionRow);
+          applyFilters();
+        }
+        confirmModal.setAttribute('hidden', '');
+      });
+    })();
+  </script>
+
+
+</body></html>

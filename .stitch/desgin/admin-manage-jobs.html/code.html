@@ -1,0 +1,874 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Jobs — BIIT Job Fair</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#001539',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#102A56',
+        'light-on-primary-container': '#D8E2FF',
+        'light-secondary': '#0051D5',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DBE1FF',
+        'light-on-secondary-container': '#00174B',
+        'light-tertiary': '#291000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#482000',
+        'light-on-tertiary-container': '#FFDCC6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#191C1E',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#D8DADC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F9FB',
+        'light-surface-container': '#EFF1F3',
+        'light-surface-container-high': '#E6E8EA',
+        'light-surface-container-highest': '#E0E3E5',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E1E2EC',
+        'light-on-surface-variant': '#44474F',
+        'light-outline': '#747780',
+        'light-outline-variant': '#C4C6D0',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EFF1F3',
+        'light-inverse-primary': '#B0C6FC',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B0C6FC',
+        'dark-on-primary': '#162F5B',
+        'dark-primary-container': '#102A56',
+        'dark-on-primary-container': '#D8E2FF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#002A78',
+        'dark-secondary-container': '#0053DB',
+        'dark-on-secondary-container': '#DBE1FF',
+        'dark-tertiary': '#FDB789',
+        'dark-on-tertiary': '#4F2503',
+        'dark-tertiary-container': '#482000',
+        'dark-on-tertiary-container': '#FFDCC6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101415',
+        'dark-on-background': '#E0E3E5',
+        'dark-surface': '#101415',
+        'dark-surface-dim': '#101415',
+        'dark-surface-bright': '#363A3B',
+        'dark-surface-container-lowest': '#0B0F10',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#272A2C',
+        'dark-surface-container-highest': '#323537',
+        'dark-on-surface': '#E0E3E5',
+        'dark-surface-variant': '#44474F',
+        'dark-on-surface-variant': '#C4C6D0',
+        'dark-outline': '#8E909A',
+        'dark-outline-variant': '#44474F',
+        'dark-inverse-surface': '#E0E3E5',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#485E8D',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-surface-container-low" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Desktop Sidebar -->
+    <aside aria-label="Admin navigation" class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 min-h-[1024px] bg-light-surface border-r border-light-outline-variant justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg p-gutter-md">
+        <!-- Brand -->
+        <a href="../screens/biit-job-fair-landing/BiitJobFairLanding.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary">
+          <span class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">school</span>
+          </span>
+          <span class="font-headline text-headline-sm text-light-primary tracking-tight" data-design-text-token="headline-sm">BIIT JOB FAIR</span>
+        </a>
+
+        <!-- Nav Links -->
+        <nav class="flex flex-col gap-gutter-xs">
+          <a href="admin-dashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-md">Dashboard</span>
+          </a>
+          <a href="admin-manage-students.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">school</span>
+            <span data-design-text-token="label-md">Manage Students</span>
+          </a>
+          <a href="admin-manage-companies.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">apartment</span>
+            <span data-design-text-token="label-md">Manage Companies</span>
+          </a>
+          <a href="#manage-jobs" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">work</span>
+            <span data-design-text-token="label-md">Manage Jobs</span>
+          </a>
+          <a href="admin-dashboard.html#application-stats" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">assignment</span>
+            <span data-design-text-token="label-md">Applications</span>
+          </a>
+          <a href="#interviews" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">event</span>
+            <span data-design-text-token="label-md">Interviews</span>
+          </a>
+          <a href="#reports" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-md">Reports</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-md">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Logout -->
+      <div class="p-gutter-md border-t border-light-outline-variant">
+        <a href="../screens/biit-job-fair-landing/BiitJobFairLanding.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-error-container hover:text-light-on-error-container font-label text-label-md transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Navbar -->
+      <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+        <div class="px-gutter-md sm:px-gutter-lg lg:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <!-- Mobile Sidebar Toggle -->
+            <button id="sidebar-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation sidebar" aria-expanded="false" aria-controls="mobile-sidebar" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary shrink-0">
+              <span id="sidebar-toggle-icon" class="material-symbols-outlined text-headline-sm" aria-hidden="true">menu</span>
+            </button>
+
+            <div class="min-w-0">
+              <span class="font-headline text-headline-sm text-light-primary truncate block" data-design-text-token="headline-sm">Manage Jobs</span>
+            </div>
+          </div>
+
+          <!-- Header Actions: Notification + Admin Profile Menu -->
+          <div class="flex items-center gap-gutter-sm sm:gap-gutter-md shrink-0">
+            <button type="button" aria-label="View system notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">notifications</span>
+              <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-light-secondary" aria-hidden="true"></span>
+            </button>
+
+            <div class="relative">
+              <button id="profile-menu-btn" type="button" aria-expanded="false" aria-controls="profile-dropdown" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded bg-light-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary transition-colors duration-state-change ease-state-change">
+                <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-label-md shrink-0">AD</span>
+                <span class="hidden sm:flex flex-col items-start text-left">
+                  <span class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Dr. Tariq Mehmood</span>
+                  <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Portal Administrator</span>
+                </span>
+                <span class="material-symbols-outlined text-body-lg text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+              </button>
+
+              <div id="profile-dropdown" hidden class="absolute right-0 mt-2 w-48 rounded-md bg-light-surface border border-light-outline-variant shadow-md py-1 z-40">
+                <a href="admin-dashboard.html" class="block px-gutter-md py-2 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low">Admin Dashboard</a>
+                <a href="#settings" class="block px-gutter-md py-2 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low">Settings</a>
+                <div class="my-1 border-t border-light-outline-variant"></div>
+                <a href="../screens/biit-job-fair-landing/BiitJobFairLanding.html" class="block px-gutter-md py-2 font-body text-body-sm text-light-error hover:bg-light-error-container">Logout</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Drawer Navigation -->
+        <div id="mobile-sidebar" hidden class="lg:hidden border-t border-light-outline-variant bg-light-surface px-gutter-md py-gutter-md">
+          <nav aria-label="Mobile admin navigation" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-xs">
+            <a href="admin-dashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">dashboard</span>
+              <span>Dashboard</span>
+            </a>
+            <a href="admin-manage-students.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">school</span>
+              <span>Manage Students</span>
+            </a>
+            <a href="admin-manage-companies.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">apartment</span>
+              <span>Manage Companies</span>
+            </a>
+            <a href="#manage-jobs" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">work</span>
+              <span>Manage Jobs</span>
+            </a>
+            <a href="admin-dashboard.html#application-stats" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">assignment</span>
+              <span>Applications</span>
+            </a>
+            <a href="#interviews" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">event</span>
+              <span>Interviews</span>
+            </a>
+            <a href="#reports" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">bar_chart</span>
+              <span>Reports</span>
+            </a>
+            <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">settings</span>
+              <span>Settings</span>
+            </a>
+            <a href="../screens/biit-job-fair-landing/BiitJobFairLanding.html" class="sm:col-span-2 flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-error hover:bg-light-error-container font-label text-label-md border-t border-light-outline-variant mt-gutter-xs pt-gutter-sm">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">logout</span>
+              <span>Logout</span>
+            </a>
+          </nav>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main id="manage-jobs" class="flex-1 p-gutter-md sm:p-gutter-lg max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+
+        <!-- Page Heading + Create Job CTA -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-light-primary" data-design-text-token="headline-lg">Manage Jobs</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Moderate employer job postings, verify deadlines, and publish approved opportunities.</p>
+          </div>
+
+          <button id="create-job-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change ease-state-change shrink-0 self-start sm:self-auto">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">add</span>
+            <span data-design-text-token="label-md">Create Job</span>
+          </button>
+        </div>
+
+        <!-- Statistics Cards (Total, Active, Pending, Closed) -->
+        <section aria-label="Job moderation statistics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Total Jobs</span>
+              <span class="w-10 h-10 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">work</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-display text-headline-lg-mobile md:text-headline-lg text-light-primary tabular-nums" data-design-text-token="headline-lg">312</span>
+              <span class="font-body text-body-sm text-light-secondary tabular-nums" data-design-text-token="body-sm">+24 this week</span>
+            </div>
+          </div>
+
+          <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Active Jobs</span>
+              <span class="w-10 h-10 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">check_circle</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-display text-headline-lg-mobile md:text-headline-lg text-light-primary tabular-nums" data-design-text-token="headline-lg">246</span>
+              <span class="font-body text-body-sm text-light-secondary tabular-nums" data-design-text-token="body-sm">78.8% live</span>
+            </div>
+          </div>
+
+          <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Pending Jobs</span>
+              <span class="w-10 h-10 rounded bg-light-surface-container text-light-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">hourglass_top</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-display text-headline-lg-mobile md:text-headline-lg text-light-primary tabular-nums" data-design-text-token="headline-lg">28</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Needs review</span>
+            </div>
+          </div>
+
+          <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Closed Jobs</span>
+              <span class="w-10 h-10 rounded bg-light-error-container text-light-on-error-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">event_busy</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-display text-headline-lg-mobile md:text-headline-lg text-light-primary tabular-nums" data-design-text-token="headline-lg">38</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Expired / closed</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Search & Filters (Company, Category, Status) -->
+        <section aria-label="Search and filter jobs" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+            <div class="relative flex-1 flex items-center">
+              <span class="material-symbols-outlined text-body-lg text-light-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+              <input id="job-search-input" type="search" placeholder="Search by job title, company, or location" aria-label="Search by job title, company, or location" class="w-full pl-11 pr-gutter-md py-2.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant/70 focus:border-light-secondary focus:ring-1 focus:ring-light-secondary transition-colors duration-state-change ease-state-change">
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <select id="company-filter" aria-label="Filter by company" class="px-gutter-md py-2 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-sm focus:border-light-secondary focus:ring-1 focus:ring-light-secondary">
+                <option value="all">All Companies</option>
+                <option value="Systems Limited">Systems Limited</option>
+                <option value="Netsol Technologies">Netsol Technologies</option>
+                <option value="Arbisoft">Arbisoft</option>
+                <option value="10Pearls Pakistan">10Pearls Pakistan</option>
+              </select>
+
+              <select id="category-filter" aria-label="Filter by category" class="px-gutter-md py-2 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-sm focus:border-light-secondary focus:ring-1 focus:ring-light-secondary">
+                <option value="all">All Categories</option>
+                <option value="Software Engineering">Software Engineering</option>
+                <option value="AI &amp; Data Science">AI &amp; Data Science</option>
+                <option value="Cloud &amp; DevOps">Cloud &amp; DevOps</option>
+                <option value="Quality Assurance">Quality Assurance</option>
+              </select>
+
+              <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Filter by job status">
+                <button type="button" data-filter-btn="all" class="px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm">All</button>
+                <button type="button" data-filter-btn="active" class="px-gutter-md py-2 rounded bg-light-surface border border-light-outline-variant text-light-on-surface-variant hover:text-light-primary font-label text-label-sm">Active</button>
+                <button type="button" data-filter-btn="pending" class="px-gutter-md py-2 rounded bg-light-surface border border-light-outline-variant text-light-on-surface-variant hover:text-light-primary font-label text-label-sm">Pending</button>
+                <button type="button" data-filter-btn="closed" class="px-gutter-md py-2 rounded bg-light-surface border border-light-outline-variant text-light-on-surface-variant hover:text-light-primary font-label text-label-sm">Closed</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Jobs Management Table -->
+        <section aria-label="Jobs directory" class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <th scope="col" class="px-1.5 py-3 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Job Title</th>
+                  <th scope="col" class="px-1.5 py-3 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Company</th>
+                  <th scope="col" class="px-1.5 py-3 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Category</th>
+                  <th scope="col" class="px-1.5 py-3 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Type</th>
+                  <th scope="col" class="px-1.5 py-3 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Location</th>
+                  <th scope="col" class="px-1.5 py-3 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Posted</th>
+                  <th scope="col" class="px-1.5 py-3 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Deadline</th>
+                  <th scope="col" class="px-1.5 py-3 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Status</th>
+                  <th scope="col" class="px-1.5 py-3 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="jobs-table-body" class="divide-y divide-light-outline-variant/60">
+                <tr data-job-row data-status="active" data-company="Systems Limited" data-category="Software Engineering" data-search="associate software engineer systems limited islamabad" data-title="Associate Software Engineer" data-type="Full-time" data-location="Islamabad" data-posted="Dec 13, 2026" data-deadline="Jan 15, 2027" data-desc="Full-time engineering role for BIIT BSSE/BSCS graduates working on enterprise React, TypeScript, and Node.js microservices." class="hover:bg-light-surface-container-low/60 transition-colors">
+                  <td class="px-1.5 py-3.5 font-label text-label-md text-light-primary">Associate Software Engineer</td>
+                  <td class="px-1.5 py-3.5 font-body text-body-sm text-light-on-surface">Systems Limited</td>
+                  <td class="px-1.5 py-3.5 font-body text-body-sm text-light-on-surface-variant">Software Engineering</td>
+                  <td class="px-1.5 py-3.5 font-body text-body-sm text-light-on-surface-variant whitespace-nowrap">Full-time</td>
+                  <td class="px-1.5 py-3.5 font-body text-body-sm text-light-on-surface-variant whitespace-nowrap">Islamabad</td>
+                  <td class="px-1.5 py-3.5 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">Dec 13, 2026</td>
+                  <td class="px-1.5 py-3.5 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">Jan 15, 2027</td>
+                  <td class="px-1.5 py-3.5 whitespace-nowrap">
+                    <span data-status-badge class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Active</span>
+                  </td>
+                  <td class="px-1.5 py-3.5 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center justify-end gap-1">
+                      <button type="button" data-view-btn aria-label="View job details" class="px-1.5 py-1 rounded bg-light-surface border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-low">View</button>
+                      <button type="button" data-edit-btn class="px-1.5 py-1 rounded bg-light-surface border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-low">Edit</button>
+                      <button type="button" data-reject-btn class="px-1.5 py-1 rounded text-light-error hover:bg-light-error-container font-label text-label-sm">Reject</button>
+                      <button type="button" data-delete-btn aria-label="Delete job" class="inline-flex items-center justify-center w-7 h-7 rounded text-light-error hover:bg-light-error-container"><span class="material-symbols-outlined text-body-md" aria-hidden="true">delete</span></button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-job-row data-status="pending" data-company="Netsol Technologies" data-category="Software Engineering" data-search="java backend intern netsol technologies lahore" data-title="Java Backend Intern" data-type="Internship" data-location="Lahore" data-posted="Dec 12, 2026" data-deadline="Jan 10, 2027" data-desc="12-week paid internship for 7th and 8th semester BIIT students covering Spring Boot, PostgreSQL, and REST API testing." class="hover:bg-light-surface-container-low/60 transition-colors">
+                  <td class="px-1.5 py-3.5 font-label text-label-md text-light-primary">Java Backend Intern</td>
+                  <td class="px-1.5 py-3.5 font-body text-body-sm text-light-on-surface">Netsol Technologies</td>
+                  <td class="px-1.5 py-3.5 font-body text-body-sm text-light-on-surface-variant">Software Engineering</td>
+                  <td class="px-1.5 py-3.5 font-body text-body-sm text-light-on-surface-variant whitespace-nowrap">Internship</td>
+                  <td class="px-1.5 py-3.5 font-body text-body-sm text-light-on-surface-variant whitespace-nowrap">Lahore</td>
+                  <td class="px-1.5 py-3.5 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">Dec 12, 2026</td>
+                  <td class="px-1.5 py-3.5 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">Jan 10, 2027</td>
+                  <td class="px-1.5 py-3.5 whitespace-nowrap">
+                    <span data-status-badge class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Pending</span>
+                  </td>
+                  <td class="px-1.5 py-3.5 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center justify-end gap-1">
+                      <button type="button" data-view-btn aria-label="View job details" class="px-1.5 py-1 rounded bg-light-surface border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-low">View</button>
+                      <button type="button" data-edit-btn class="px-1.5 py-1 rounded bg-light-surface border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-low">Edit</button>
+                      <button type="button" data-approve-btn class="px-1.5 py-1 rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm hover:opacity-90">Approve</button>
+                      <button type="button" data-reject-btn class="px-1.5 py-1 rounded text-light-error hover:bg-light-error-container font-label text-label-sm">Reject</button>
+                      <button type="button" data-delete-btn aria-label="Delete job" class="inline-flex items-center justify-center w-7 h-7 rounded text-light-error hover:bg-light-error-container"><span class="material-symbols-outlined text-body-md" aria-hidden="true">delete</span></button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-job-row data-status="active" data-company="Arbisoft" data-category="AI &amp; Data Science" data-search="junior ml engineer arbisoft islamabad" data-title="Junior ML Engineer" data-type="Full-time" data-location="Islamabad" data-posted="Dec 11, 2026" data-deadline="Jan 20, 2027" data-desc="Entry-level machine learning position focused on Python, PyTorch model evaluation, and NLP data pipelines." class="hover:bg-light-surface-container-low/60 transition-colors">
+                  <td class="px-1.5 py-3.5 font-label text-label-md text-light-primary">Junior ML Engineer</td>
+                  <td class="px-1.5 py-3.5 font-body text-body-sm text-light-on-surface">Arbisoft</td>
+                  <td class="px-1.5 py-3.5 font-body text-body-sm text-light-on-surface-variant">AI &amp; Data Science</td>
+                  <td class="px-1.5 py-3.5 font-body text-body-sm text-light-on-surface-variant whitespace-nowrap">Full-time</td>
+                  <td class="px-1.5 py-3.5 font-body text-body-sm text-light-on-surface-variant whitespace-nowrap">Islamabad</td>
+                  <td class="px-1.5 py-3.5 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">Dec 11, 2026</td>
+                  <td class="px-1.5 py-3.5 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">Jan 20, 2027</td>
+                  <td class="px-1.5 py-3.5 whitespace-nowrap">
+                    <span data-status-badge class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Active</span>
+                  </td>
+                  <td class="px-1.5 py-3.5 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center justify-end gap-1">
+                      <button type="button" data-view-btn aria-label="View job details" class="px-1.5 py-1 rounded bg-light-surface border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-low">View</button>
+                      <button type="button" data-edit-btn class="px-1.5 py-1 rounded bg-light-surface border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-low">Edit</button>
+                      <button type="button" data-reject-btn class="px-1.5 py-1 rounded text-light-error hover:bg-light-error-container font-label text-label-sm">Reject</button>
+                      <button type="button" data-delete-btn aria-label="Delete job" class="inline-flex items-center justify-center w-7 h-7 rounded text-light-error hover:bg-light-error-container"><span class="material-symbols-outlined text-body-md" aria-hidden="true">delete</span></button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-job-row data-status="pending" data-company="10Pearls Pakistan" data-category="Cloud &amp; DevOps" data-search="cloud devops apprentice 10pearls pakistan karachi" data-title="Cloud DevOps Apprentice" data-type="Internship" data-location="Remote / Karachi" data-posted="Dec 10, 2026" data-deadline="Jan 18, 2027" data-desc="Hands-on apprenticeship with CI/CD pipelines, Docker containers, Terraform, and AWS monitoring." class="hover:bg-light-surface-container-low/60 transition-colors">
+                  <td class="px-1.5 py-3.5 font-label text-label-md text-light-primary">Cloud DevOps Apprentice</td>
+                  <td class="px-1.5 py-3.5 font-body text-body-sm text-light-on-surface">10Pearls Pakistan</td>
+                  <td class="px-1.5 py-3.5 font-body text-body-sm text-light-on-surface-variant">Cloud &amp; DevOps</td>
+                  <td class="px-1.5 py-3.5 font-body text-body-sm text-light-on-surface-variant whitespace-nowrap">Internship</td>
+                  <td class="px-1.5 py-3.5 font-body text-body-sm text-light-on-surface-variant whitespace-nowrap">Karachi</td>
+                  <td class="px-1.5 py-3.5 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">Dec 10, 2026</td>
+                  <td class="px-1.5 py-3.5 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">Jan 18, 2027</td>
+                  <td class="px-1.5 py-3.5 whitespace-nowrap">
+                    <span data-status-badge class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Pending</span>
+                  </td>
+                  <td class="px-1.5 py-3.5 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center justify-end gap-1">
+                      <button type="button" data-view-btn aria-label="View job details" class="px-1.5 py-1 rounded bg-light-surface border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-low">View</button>
+                      <button type="button" data-edit-btn class="px-1.5 py-1 rounded bg-light-surface border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-low">Edit</button>
+                      <button type="button" data-approve-btn class="px-1.5 py-1 rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm hover:opacity-90">Approve</button>
+                      <button type="button" data-reject-btn class="px-1.5 py-1 rounded text-light-error hover:bg-light-error-container font-label text-label-sm">Reject</button>
+                      <button type="button" data-delete-btn aria-label="Delete job" class="inline-flex items-center justify-center w-7 h-7 rounded text-light-error hover:bg-light-error-container"><span class="material-symbols-outlined text-body-md" aria-hidden="true">delete</span></button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-job-row data-status="closed" data-company="Systems Limited" data-category="Quality Assurance" data-search="qa automation trainee systems limited rawalpindi" data-title="QA Automation Trainee" data-type="Part-time" data-location="Rawalpindi" data-posted="Nov 28, 2026" data-deadline="Dec 10, 2026" data-desc="Part-time QA automation trainee role covering Playwright end-to-end test suites and API regression checks." class="hover:bg-light-surface-container-low/60 transition-colors">
+                  <td class="px-1.5 py-3.5 font-label text-label-md text-light-primary">QA Automation Trainee</td>
+                  <td class="px-1.5 py-3.5 font-body text-body-sm text-light-on-surface">Systems Limited</td>
+                  <td class="px-1.5 py-3.5 font-body text-body-sm text-light-on-surface-variant">Quality Assurance</td>
+                  <td class="px-1.5 py-3.5 font-body text-body-sm text-light-on-surface-variant whitespace-nowrap">Part-time</td>
+                  <td class="px-1.5 py-3.5 font-body text-body-sm text-light-on-surface-variant whitespace-nowrap">Rawalpindi</td>
+                  <td class="px-1.5 py-3.5 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">Nov 28, 2026</td>
+                  <td class="px-1.5 py-3.5 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">Dec 10, 2026</td>
+                  <td class="px-1.5 py-3.5 whitespace-nowrap">
+                    <span data-status-badge class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">Closed</span>
+                  </td>
+                  <td class="px-1.5 py-3.5 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center justify-end gap-1">
+                      <button type="button" data-view-btn aria-label="View job details" class="px-1.5 py-1 rounded bg-light-surface border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-low">View</button>
+                      <button type="button" data-edit-btn class="px-1.5 py-1 rounded bg-light-surface border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-low">Edit</button>
+                      <button type="button" data-approve-btn class="px-1.5 py-1 rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm hover:opacity-90">Approve</button>
+                      <button type="button" data-delete-btn aria-label="Delete job" class="inline-flex items-center justify-center w-7 h-7 rounded text-light-error hover:bg-light-error-container"><span class="material-symbols-outlined text-body-md" aria-hidden="true">delete</span></button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination -->
+          <nav aria-label="Jobs pagination" class="px-gutter-md py-gutter-md border-t border-light-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <span id="pagination-summary" class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Showing 1–5 of 312 jobs</span>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" disabled class="px-gutter-md py-1.5 rounded border border-light-outline-variant text-light-on-surface-variant/60 font-label text-label-sm cursor-not-allowed">Previous</button>
+              <button type="button" aria-current="page" class="w-8 h-8 rounded bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums">1</button>
+              <button type="button" class="w-8 h-8 rounded border border-light-outline-variant text-light-primary hover:bg-light-surface-container-low font-label text-label-sm tabular-nums">2</button>
+              <button type="button" class="w-8 h-8 rounded border border-light-outline-variant text-light-primary hover:bg-light-surface-container-low font-label text-label-sm tabular-nums">3</button>
+              <button type="button" class="px-gutter-md py-1.5 rounded border border-light-outline-variant text-light-primary hover:bg-light-surface-container-low font-label text-label-sm">Next</button>
+            </div>
+          </nav>
+        </section>
+
+        <!-- Job Details View Card -->
+        <section aria-labelledby="job-details-heading" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant/60">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-10 h-10 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">work</span>
+              </span>
+              <div>
+                <h2 id="job-details-heading" class="font-headline text-headline-sm text-light-primary" data-design-text-token="headline-sm">Associate Software Engineer</h2>
+                <p id="detail-company-line" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Systems Limited · Islamabad</p>
+              </div>
+            </div>
+            <span id="detail-status-pill" class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm self-start sm:self-auto">Active</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Job Overview</h3>
+            <p id="detail-description" class="font-body text-body-sm text-light-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-sm">Full-time engineering role for BIIT BSSE/BSCS graduates working on enterprise React, TypeScript, and Node.js microservices.</p>
+          </div>
+
+          <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+            <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant">
+              <dt class="font-label text-label-sm text-light-on-surface-variant">Category</dt>
+              <dd id="detail-category" class="font-label text-label-md text-light-primary pt-0.5">Software Engineering</dd>
+            </div>
+            <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant">
+              <dt class="font-label text-label-sm text-light-on-surface-variant">Job Type &amp; Location</dt>
+              <dd id="detail-type-loc" class="font-body text-body-sm text-light-primary pt-0.5">Full-time · Islamabad</dd>
+            </div>
+            <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant">
+              <dt class="font-label text-label-sm text-light-on-surface-variant">Posted Date</dt>
+              <dd id="detail-posted" class="font-mono text-label-md text-light-primary tabular-nums pt-0.5">Dec 13, 2026</dd>
+            </div>
+            <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant">
+              <dt class="font-label text-label-sm text-light-on-surface-variant">Application Deadline</dt>
+              <dd id="detail-deadline" class="font-mono text-label-md text-light-primary tabular-nums pt-0.5">Jan 15, 2027</dd>
+            </div>
+          </dl>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <!-- Confirmation Dialog Modal (Approve / Reject / Delete) -->
+  <div id="confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-title" class="fixed inset-0 z-50 bg-light-primary/40 flex items-center justify-center p-gutter-md">
+    <div class="bg-light-surface border border-light-outline-variant rounded-md max-w-md w-full p-gutter-lg flex flex-col gap-gutter-md shadow-lg">
+      <div class="flex items-start gap-gutter-sm">
+        <span class="w-10 h-10 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">help</span>
+        </span>
+        <div>
+          <h2 id="confirm-title" class="font-headline text-headline-sm text-light-primary">Confirm Job Action</h2>
+          <p id="confirm-message" class="font-body text-body-sm text-light-on-surface-variant pt-1"></p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/60">
+        <button id="confirm-cancel-btn" type="button" class="px-gutter-md py-2 rounded border border-light-outline-variant text-light-primary font-label text-label-md hover:bg-light-surface-container-low">Cancel</button>
+        <button id="confirm-proceed-btn" type="button" class="px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create / Edit Job Modal -->
+  <div id="job-modal" hidden role="dialog" aria-modal="true" aria-labelledby="job-modal-title" class="fixed inset-0 z-50 bg-light-primary/40 flex items-center justify-center p-gutter-md">
+    <div class="bg-light-surface border border-light-outline-variant rounded-md max-w-md w-full p-gutter-lg flex flex-col gap-gutter-md shadow-lg">
+      <div class="flex items-center justify-between">
+        <h2 id="job-modal-title" class="font-headline text-headline-sm text-light-primary">Create Job Posting</h2>
+        <button id="job-modal-close" type="button" aria-label="Close job dialog" class="p-1 rounded text-light-on-surface-variant hover:text-light-primary">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="job-form" onsubmit="return false;" class="flex flex-col gap-gutter-sm">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-primary">Job Title</span>
+          <input id="job-title-input" type="text" placeholder="e.g. Junior Frontend Developer" class="px-gutter-md py-2 rounded border border-light-outline-variant font-body text-body-sm">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-primary">Company Name</span>
+          <input id="job-company-input" type="text" placeholder="e.g. Systems Limited" class="px-gutter-md py-2 rounded border border-light-outline-variant font-body text-body-sm">
+        </label>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-primary">Job Type</span>
+            <select id="job-type-input" class="px-gutter-sm py-2 rounded border border-light-outline-variant font-body text-body-sm">
+              <option value="Full-time">Full-time</option>
+              <option value="Internship">Internship</option>
+              <option value="Part-time">Part-time</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-primary">Location</span>
+            <input id="job-location-input" type="text" placeholder="Islamabad" class="px-gutter-sm py-2 rounded border border-light-outline-variant font-body text-body-sm">
+          </label>
+        </div>
+        <div class="flex justify-end gap-gutter-sm pt-gutter-sm">
+          <button id="job-modal-cancel" type="button" class="px-gutter-md py-2 rounded border border-light-outline-variant text-light-primary font-label text-label-sm">Cancel</button>
+          <button id="job-modal-submit" type="submit" class="px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm">Save Job</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var toggleBtn = document.getElementById('sidebar-toggle-btn');
+      var mobileSidebar = document.getElementById('mobile-sidebar');
+      var toggleIcon = document.getElementById('sidebar-toggle-icon');
+
+      if (toggleBtn && mobileSidebar && toggleIcon) {
+        toggleBtn.addEventListener('click', function () {
+          var isHidden = mobileSidebar.hasAttribute('hidden');
+          if (isHidden) {
+            mobileSidebar.removeAttribute('hidden');
+            toggleBtn.setAttribute('aria-expanded', 'true');
+            toggleIcon.textContent = 'close';
+          } else {
+            mobileSidebar.setAttribute('hidden', '');
+            toggleBtn.setAttribute('aria-expanded', 'false');
+            toggleIcon.textContent = 'menu';
+          }
+        });
+      }
+
+      var profileBtn = document.getElementById('profile-menu-btn');
+      var profileDropdown = document.getElementById('profile-dropdown');
+      if (profileBtn && profileDropdown) {
+        profileBtn.addEventListener('click', function () {
+          var isHidden = profileDropdown.hasAttribute('hidden');
+          if (isHidden) {
+            profileDropdown.removeAttribute('hidden');
+            profileBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            profileDropdown.setAttribute('hidden', '');
+            profileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var activeStatus = 'all';
+      var searchInput = document.getElementById('job-search-input');
+      var companyFilter = document.getElementById('company-filter');
+      var categoryFilter = document.getElementById('category-filter');
+      var filterBtns = document.querySelectorAll('[data-filter-btn]');
+
+      function getRows() {
+        return Array.prototype.slice.call(document.querySelectorAll('[data-job-row]'));
+      }
+
+      function applyFilters() {
+        var q = (searchInput.value || '').trim().toLowerCase();
+        var comp = companyFilter.value;
+        var cat = categoryFilter.value;
+        getRows().forEach(function (row) {
+          var status = row.getAttribute('data-status');
+          var rowComp = row.getAttribute('data-company');
+          var rowCat = row.getAttribute('data-category');
+          var search = row.getAttribute('data-search') || '';
+          var matchStatus = activeStatus === 'all' || status === activeStatus;
+          var matchComp = comp === 'all' || rowComp === comp;
+          var matchCat = cat === 'all' || rowCat === cat;
+          var matchSearch = !q || search.indexOf(q) !== -1;
+          if (matchStatus && matchComp && matchCat && matchSearch) row.removeAttribute('hidden');
+          else row.setAttribute('hidden', '');
+        });
+      }
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeStatus = btn.getAttribute('data-filter-btn');
+          filterBtns.forEach(function (b) {
+            b.classList.remove('bg-light-primary', 'text-light-on-primary');
+            b.classList.add('bg-light-surface', 'border', 'border-light-outline-variant', 'text-light-on-surface-variant');
+          });
+          btn.classList.remove('bg-light-surface', 'border', 'border-light-outline-variant', 'text-light-on-surface-variant');
+          btn.classList.add('bg-light-primary', 'text-light-on-primary');
+          applyFilters();
+        });
+      });
+
+      if (searchInput) searchInput.addEventListener('input', applyFilters);
+      if (companyFilter) companyFilter.addEventListener('change', applyFilters);
+      if (categoryFilter) categoryFilter.addEventListener('change', applyFilters);
+
+      function showJobDetails(row) {
+        document.getElementById('job-details-heading').textContent = row.getAttribute('data-title');
+        document.getElementById('detail-company-line').textContent = row.getAttribute('data-company') + ' · ' + row.getAttribute('data-location');
+        document.getElementById('detail-description').textContent = row.getAttribute('data-desc');
+        document.getElementById('detail-category').textContent = row.getAttribute('data-category');
+        document.getElementById('detail-type-loc').textContent = row.getAttribute('data-type') + ' · ' + row.getAttribute('data-location');
+        document.getElementById('detail-posted').textContent = row.getAttribute('data-posted');
+        document.getElementById('detail-deadline').textContent = row.getAttribute('data-deadline');
+
+        var st = row.getAttribute('data-status');
+        var pill = document.getElementById('detail-status-pill');
+        pill.textContent = st.charAt(0).toUpperCase() + st.slice(1);
+        if (st === 'active') {
+          pill.className = 'px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm self-start sm:self-auto';
+        } else if (st === 'closed') {
+          pill.className = 'px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm self-start sm:self-auto';
+        } else {
+          pill.className = 'px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm self-start sm:self-auto';
+        }
+      }
+
+      var confirmModal = document.getElementById('confirm-modal');
+      var confirmTitle = document.getElementById('confirm-title');
+      var confirmMsg = document.getElementById('confirm-message');
+      var confirmProceed = document.getElementById('confirm-proceed-btn');
+      var pendingActionRow = null;
+      var pendingActionType = null;
+
+      function openConfirmModal(row, type) {
+        pendingActionRow = row;
+        pendingActionType = type;
+        var title = row.getAttribute('data-title');
+        if (type === 'approve') {
+          confirmTitle.textContent = 'Approve Job Posting';
+          confirmMsg.textContent = 'Approve and publish "' + title + '" to the student job board?';
+          confirmProceed.textContent = 'Approve Job';
+          confirmProceed.className = 'px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container';
+        } else if (type === 'reject') {
+          confirmTitle.textContent = 'Reject Job Posting';
+          confirmMsg.textContent = 'Close and reject "' + title + '"? Students will no longer be able to apply.';
+          confirmProceed.textContent = 'Reject Job';
+          confirmProceed.className = 'px-gutter-md py-2 rounded bg-light-error text-light-on-error font-label text-label-md hover:opacity-90';
+        } else {
+          confirmTitle.textContent = 'Delete Job Posting';
+          confirmMsg.textContent = 'Permanently delete "' + title + '" from the job directory?';
+          confirmProceed.textContent = 'Delete Job';
+          confirmProceed.className = 'px-gutter-md py-2 rounded bg-light-error text-light-on-error font-label text-label-md hover:opacity-90';
+        }
+        confirmModal.removeAttribute('hidden');
+      }
+
+      document.getElementById('jobs-table-body').addEventListener('click', function (e) {
+        var btn = e.target.closest('button');
+        if (!btn) return;
+        var row = btn.closest('[data-job-row]');
+        if (!row) return;
+        if (btn.hasAttribute('data-view-btn')) showJobDetails(row);
+        else if (btn.hasAttribute('data-approve-btn')) openConfirmModal(row, 'approve');
+        else if (btn.hasAttribute('data-reject-btn')) openConfirmModal(row, 'reject');
+        else if (btn.hasAttribute('data-delete-btn')) openConfirmModal(row, 'delete');
+        else if (btn.hasAttribute('data-edit-btn')) openJobModal(row);
+      });
+
+      document.getElementById('confirm-cancel-btn').addEventListener('click', function () {
+        confirmModal.setAttribute('hidden', '');
+      });
+
+      confirmProceed.addEventListener('click', function () {
+        if (pendingActionRow) {
+          if (pendingActionType === 'delete') {
+            pendingActionRow.remove();
+          } else {
+            var badge = pendingActionRow.querySelector('[data-status-badge]');
+            if (pendingActionType === 'approve') {
+              pendingActionRow.setAttribute('data-status', 'active');
+              badge.textContent = 'Active';
+              badge.className = 'inline-flex items-center px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm';
+            } else {
+              pendingActionRow.setAttribute('data-status', 'closed');
+              badge.textContent = 'Closed';
+              badge.className = 'inline-flex items-center px-2 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm';
+            }
+            showJobDetails(pendingActionRow);
+            applyFilters();
+          }
+        }
+        confirmModal.setAttribute('hidden', '');
+      });
+
+      var jobModal = document.getElementById('job-modal');
+      var jobModalTitle = document.getElementById('job-modal-title');
+      var editRow = null;
+
+      function openJobModal(row) {
+        editRow = row || null;
+        if (editRow) {
+          jobModalTitle.textContent = 'Edit Job Posting';
+          document.getElementById('job-title-input').value = editRow.getAttribute('data-title');
+          document.getElementById('job-company-input').value = editRow.getAttribute('data-company');
+          document.getElementById('job-type-input').value = editRow.getAttribute('data-type');
+          document.getElementById('job-location-input').value = editRow.getAttribute('data-location');
+        } else {
+          jobModalTitle.textContent = 'Create Job Posting';
+          document.getElementById('job-title-input').value = '';
+          document.getElementById('job-company-input').value = '';
+          document.getElementById('job-type-input').value = 'Full-time';
+          document.getElementById('job-location-input').value = 'Islamabad';
+        }
+        jobModal.removeAttribute('hidden');
+      }
+
+      document.getElementById('create-job-btn').addEventListener('click', function () {
+        openJobModal(null);
+      });
+      [document.getElementById('job-modal-close'), document.getElementById('job-modal-cancel')].forEach(function (b) {
+        if (b) b.addEventListener('click', function () { jobModal.setAttribute('hidden', ''); });
+      });
+
+      document.getElementById('job-form').addEventListener('submit', function () {
+        if (editRow) {
+          var t = document.getElementById('job-title-input').value.trim();
+          var c = document.getElementById('job-company-input').value.trim();
+          var ty = document.getElementById('job-type-input').value;
+          var loc = document.getElementById('job-location-input').value.trim();
+          if (t) { editRow.setAttribute('data-title', t); editRow.children[0].textContent = t; }
+          if (c) { editRow.setAttribute('data-company', c); editRow.children[1].textContent = c; }
+          editRow.setAttribute('data-type', ty); editRow.children[3].textContent = ty;
+          if (loc) { editRow.setAttribute('data-location', loc); editRow.children[4].textContent = loc; }
+          showJobDetails(editRow);
+        }
+        jobModal.setAttribute('hidden', '');
+      });
+    })();
+  </script>
+
+
+</body></html>

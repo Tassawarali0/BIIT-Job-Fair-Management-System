@@ -1,0 +1,651 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Company Profile — BIIT Job Fair</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#001539',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#102A56',
+        'light-on-primary-container': '#D8E2FF',
+        'light-secondary': '#0051D5',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DBE1FF',
+        'light-on-secondary-container': '#00174B',
+        'light-tertiary': '#291000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#482000',
+        'light-on-tertiary-container': '#FFDCC6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#191C1E',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#D8DADC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F9FB',
+        'light-surface-container': '#EFF1F3',
+        'light-surface-container-high': '#E6E8EA',
+        'light-surface-container-highest': '#E0E3E5',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E1E2EC',
+        'light-on-surface-variant': '#44474F',
+        'light-outline': '#747780',
+        'light-outline-variant': '#C4C6D0',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EFF1F3',
+        'light-inverse-primary': '#B0C6FC',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B0C6FC',
+        'dark-on-primary': '#162F5B',
+        'dark-primary-container': '#102A56',
+        'dark-on-primary-container': '#D8E2FF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#002A78',
+        'dark-secondary-container': '#0053DB',
+        'dark-on-secondary-container': '#DBE1FF',
+        'dark-tertiary': '#FDB789',
+        'dark-on-tertiary': '#4F2503',
+        'dark-tertiary-container': '#482000',
+        'dark-on-tertiary-container': '#FFDCC6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101415',
+        'dark-on-background': '#E0E3E5',
+        'dark-surface': '#101415',
+        'dark-surface-dim': '#101415',
+        'dark-surface-bright': '#363A3B',
+        'dark-surface-container-lowest': '#0B0F10',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#272A2C',
+        'dark-surface-container-highest': '#323537',
+        'dark-on-surface': '#E0E3E5',
+        'dark-surface-variant': '#44474F',
+        'dark-on-surface-variant': '#C4C6D0',
+        'dark-outline': '#8E909A',
+        'dark-outline-variant': '#44474F',
+        'dark-inverse-surface': '#E0E3E5',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#485E8D',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-surface-container-low" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Desktop Sidebar -->
+    <aside aria-label="Company navigation" class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 min-h-[1024px] bg-light-surface border-r border-light-outline-variant justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg p-gutter-md">
+        <!-- Brand -->
+        <a href="../biit-job-fair-landing/BiitJobFairLanding.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary">
+          <span class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">school</span>
+          </span>
+          <span class="font-headline text-headline-sm text-light-primary tracking-tight" data-design-text-token="headline-sm">BIIT JOB FAIR</span>
+        </a>
+
+        <!-- Nav Links -->
+        <nav class="flex flex-col gap-gutter-xs">
+          <a href="../company-dashboard/CompanyDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-md">Dashboard</span>
+          </a>
+          <a href="#company-profile" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">apartment</span>
+            <span data-design-text-token="label-md">Company Profile</span>
+          </a>
+          <a href="../post-job/PostJob.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">add_box</span>
+            <span data-design-text-token="label-md">Post a Job</span>
+          </a>
+          <a href="../manage-jobs/ManageJobs.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">work</span>
+            <span data-design-text-token="label-md">Manage Jobs</span>
+          </a>
+          <a href="../company-applications/CompanyApplications.html" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">group</span>
+              <span data-design-text-token="label-md">Applications</span>
+            </span>
+            <span class="px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">24</span>
+          </a>
+          <a href="../company-interviews/CompanyInterviews.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">event</span>
+            <span data-design-text-token="label-md">Interviews</span>
+          </a>
+          <a href="../company-notifications/CompanyNotifications.html" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">notifications</span>
+              <span data-design-text-token="label-md">Notifications</span>
+            </span>
+            <span class="w-2 h-2 rounded-full bg-light-secondary" aria-hidden="true"></span>
+          </a>
+          <a href="../company-settings/CompanySettings.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-md">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Logout -->
+      <div class="p-gutter-md border-t border-light-outline-variant">
+        <a href="../biit-job-fair-landing/BiitJobFairLanding.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-error-container hover:text-light-on-error-container font-label text-label-md transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Header -->
+      <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+        <div class="px-gutter-md sm:px-gutter-lg lg:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <!-- Mobile Sidebar Toggle -->
+            <button id="sidebar-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation sidebar" aria-expanded="false" aria-controls="mobile-sidebar" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary shrink-0">
+              <span id="sidebar-toggle-icon" class="material-symbols-outlined text-headline-sm" aria-hidden="true">menu</span>
+            </button>
+
+            <div class="min-w-0">
+              <span class="font-headline text-headline-sm text-light-primary truncate block" data-design-text-token="headline-sm">Company Profile</span>
+            </div>
+          </div>
+
+          <!-- Header Actions: Notification + Company Profile Menu -->
+          <div class="flex items-center gap-gutter-sm sm:gap-gutter-md shrink-0">
+            <a href="../company-notifications/CompanyNotifications.html" aria-label="View notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">notifications</span>
+              <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-light-secondary" aria-hidden="true"></span>
+            </a>
+
+            <div class="relative">
+              <button id="profile-menu-btn" type="button" aria-expanded="false" aria-controls="profile-dropdown" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded bg-light-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary transition-colors duration-state-change ease-state-change">
+                <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-label-md shrink-0">SL</span>
+                <span class="hidden sm:flex flex-col items-start text-left">
+                  <span class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Systems Limited</span>
+                  <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Employer Account</span>
+                </span>
+                <span class="material-symbols-outlined text-body-lg text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+              </button>
+
+              <div id="profile-dropdown" hidden class="absolute right-0 mt-2 w-48 rounded-md bg-light-surface border border-light-outline-variant shadow-md py-1 z-40">
+                <a href="#company-profile" class="block px-gutter-md py-2 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low">Company Profile</a>
+                <a href="../company-settings/CompanySettings.html" class="block px-gutter-md py-2 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low">Settings</a>
+                <div class="my-1 border-t border-light-outline-variant"></div>
+                <a href="../biit-job-fair-landing/BiitJobFairLanding.html" class="block px-gutter-md py-2 font-body text-body-sm text-light-error hover:bg-light-error-container">Logout</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Drawer Navigation -->
+        <div id="mobile-sidebar" hidden class="lg:hidden border-t border-light-outline-variant bg-light-surface px-gutter-md py-gutter-md">
+          <nav aria-label="Mobile company navigation" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-xs">
+            <a href="../company-dashboard/CompanyDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">dashboard</span>
+              <span>Dashboard</span>
+            </a>
+            <a href="#company-profile" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">apartment</span>
+              <span>Company Profile</span>
+            </a>
+            <a href="../post-job/PostJob.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">add_box</span>
+              <span>Post a Job</span>
+            </a>
+            <a href="../manage-jobs/ManageJobs.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">work</span>
+              <span>Manage Jobs</span>
+            </a>
+            <a href="../company-applications/CompanyApplications.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">group</span>
+              <span>Applications</span>
+            </a>
+            <a href="../company-interviews/CompanyInterviews.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">event</span>
+              <span>Interviews</span>
+            </a>
+            <a href="../company-notifications/CompanyNotifications.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">notifications</span>
+              <span>Notifications</span>
+            </a>
+            <a href="../company-settings/CompanySettings.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">settings</span>
+              <span>Settings</span>
+            </a>
+            <a href="../biit-job-fair-landing/BiitJobFairLanding.html" class="sm:col-span-2 flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-error hover:bg-light-error-container font-label text-label-md border-t border-light-outline-variant mt-gutter-xs pt-gutter-sm">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">logout</span>
+              <span>Logout</span>
+            </a>
+          </nav>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main id="company-profile" class="flex-1 p-gutter-md sm:p-gutter-lg lg:p-gutter-xl max-w-5xl w-full mx-auto flex flex-col gap-gutter-lg">
+
+        <!-- Page Heading -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-light-primary" data-design-text-token="headline-lg">Company Profile</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">View and update your public employer profile visible to BIIT students and placement coordinators.</p>
+          </div>
+          <button id="edit-profile-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded bg-light-surface text-light-primary border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low hover:border-light-primary transition-colors duration-state-change ease-state-change shrink-0 self-start sm:self-auto">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">edit</span>
+            <span data-design-text-token="label-md">Edit Profile</span>
+          </button>
+        </div>
+
+        <!-- Company Profile Summary Card -->
+        <section aria-label="Company Profile Summary" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg sm:p-gutter-xl">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-lg">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-md min-w-0">
+              <div id="summary-logo-box" class="w-16 h-16 sm:w-20 sm:h-20 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center font-display text-headline-md shrink-0 overflow-hidden border border-light-outline-variant">
+                <span id="summary-logo-initials">SL</span>
+                <img id="summary-logo-img" src alt="Systems Limited logo" class="w-full h-full object-cover" hidden>
+              </div>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <h2 id="summary-company-name" class="font-headline text-headline-sm text-light-primary" data-design-text-token="headline-sm">Systems Limited</h2>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified</span>
+                    <span>Verified Partner</span>
+                  </span>
+                </div>
+                <p id="summary-industry" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Information Technology &amp; Software Services</p>
+                <div class="flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-xs pt-1">
+                  <a id="summary-website-link" href="https://www.systemsltd.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-label text-label-md text-light-secondary hover:underline">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">language</span>
+                    <span id="summary-website-text">www.systemsltd.com</span>
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">open_in_new</span>
+                  </a>
+                  <span class="inline-flex items-center gap-1.5 font-body text-body-sm text-light-on-surface-variant">
+                    <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">location_on</span>
+                    <span id="summary-location-text">Islamabad, Pakistan</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                    <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">groups</span>
+                    <span id="summary-size-text">5,000+ Employees</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Save Feedback Banner (Hidden by default) -->
+        <div id="save-banner" hidden role="status" class="bg-light-secondary-container border border-light-secondary/30 text-light-on-secondary-container rounded-md px-gutter-md py-3 flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">check_circle</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Company profile changes saved to preview.</span>
+          </div>
+          <button id="dismiss-banner-btn" type="button" aria-label="Dismiss notification" class="text-light-on-secondary-container hover:opacity-80 p-1 rounded">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <form id="company-profile-form" action="#" method="post" onsubmit="return false;" class="flex flex-col gap-gutter-lg">
+
+          <!-- Card 1: Company Information -->
+          <section aria-labelledby="company-info-heading" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant/60">
+              <span class="w-9 h-9 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">business</span>
+              </span>
+              <h2 id="company-info-heading" class="font-headline text-headline-sm text-light-primary" data-design-text-token="headline-sm">Company Information</h2>
+            </div>
+
+            <!-- Company Logo Upload / Change -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant">
+              <div class="flex items-center gap-gutter-md">
+                <div id="form-logo-box" class="w-14 h-14 rounded bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-headline-sm shrink-0 overflow-hidden border border-light-outline-variant">
+                  <span id="form-logo-initials">SL</span>
+                  <img id="form-logo-img" src alt="Uploaded company logo preview" class="w-full h-full object-cover" hidden>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Company Logo</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Square PNG or JPG, recommended 400×400px (max 2 MB).</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-sm shrink-0">
+                <input id="company-logo-input" type="file" accept="image/png,image/jpeg,image/webp" class="sr-only">
+                <label for="company-logo-input" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-light-surface text-light-primary border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container hover:border-light-primary cursor-pointer transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">upload</span>
+                  <span>Change Logo</span>
+                </label>
+                <button id="remove-logo-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-2 rounded text-light-on-surface-variant hover:text-light-error hover:bg-light-error-container font-label text-label-sm transition-colors duration-state-change ease-state-change">
+                  <span>Remove</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Form Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="company-name" class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Company Name</label>
+                <input id="company-name" name="company_name" type="text" value="Systems Limited" class="w-full px-gutter-md py-2.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-secondary focus:ring-1 focus:ring-light-secondary transition-colors duration-state-change ease-state-change">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="official-email" class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Official Email</label>
+                <input id="official-email" name="official_email" type="email" value="talent@systemsltd.com" class="w-full px-gutter-md py-2.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-secondary focus:ring-1 focus:ring-light-secondary transition-colors duration-state-change ease-state-change">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="contact-number" class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Contact Number</label>
+                <input id="contact-number" name="contact_number" type="tel" value="+92 51 111 797 836" class="w-full px-gutter-md py-2.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md tabular-nums focus:border-light-secondary focus:ring-1 focus:ring-light-secondary transition-colors duration-state-change ease-state-change">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="industry" class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Industry</label>
+                <select id="industry" name="industry" class="w-full px-gutter-md py-2.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-secondary focus:ring-1 focus:ring-light-secondary transition-colors duration-state-change ease-state-change">
+                  <option value="Information Technology &amp; Software Services" selected>Information Technology &amp; Software Services</option>
+                  <option value="FinTech &amp; Banking">FinTech &amp; Banking</option>
+                  <option value="Telecommunications">Telecommunications</option>
+                  <option value="Cloud &amp; Cybersecurity">Cloud &amp; Cybersecurity</option>
+                  <option value="Data &amp; Artificial Intelligence">Data &amp; Artificial Intelligence</option>
+                  <option value="Engineering &amp; Manufacturing">Engineering &amp; Manufacturing</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="company-website" class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Company Website</label>
+                <input id="company-website" name="company_website" type="url" value="https://www.systemsltd.com" class="w-full px-gutter-md py-2.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-secondary focus:ring-1 focus:ring-light-secondary transition-colors duration-state-change ease-state-change">
+              </div>
+
+              <div class="grid grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="company-size" class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Company Size</label>
+                  <select id="company-size" name="company_size" class="w-full px-gutter-md py-2.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-secondary focus:ring-1 focus:ring-light-secondary transition-colors duration-state-change ease-state-change">
+                    <option value="1–50 Employees">1–50 Employees</option>
+                    <option value="51–200 Employees">51–200 Employees</option>
+                    <option value="201–1,000 Employees">201–1,000 Employees</option>
+                    <option value="1,000–5,000 Employees">1,000–5,000 Employees</option>
+                    <option value="5,000+ Employees" selected>5,000+ Employees</option>
+                  </select>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="established-year" class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Established Year</label>
+                  <input id="established-year" name="established_year" type="number" min="1900" max="2026" value="1977" class="w-full px-gutter-md py-2.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md tabular-nums focus:border-light-secondary focus:ring-1 focus:ring-light-secondary transition-colors duration-state-change ease-state-change">
+                </div>
+              </div>
+
+              <div class="sm:col-span-2 flex flex-col gap-gutter-xs">
+                <label for="company-address" class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Company Address</label>
+                <input id="company-address" name="company_address" type="text" value="Plot 21, Sector I-9/3, Industrial Area, Islamabad, Pakistan" class="w-full px-gutter-md py-2.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-secondary focus:ring-1 focus:ring-light-secondary transition-colors duration-state-change ease-state-change">
+              </div>
+
+              <div class="sm:col-span-2 flex flex-col gap-gutter-xs">
+                <label for="company-description" class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Company Description</label>
+                <textarea id="company-description" name="company_description" rows="3" class="w-full px-gutter-md py-2.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-secondary focus:ring-1 focus:ring-light-secondary transition-colors duration-state-change ease-state-change">Pakistan&#39;s leading global technology and business process outsourcing company, delivering enterprise software engineering, cloud modernization, and data analytics solutions across North America, Europe, and the Middle East.</textarea>
+              </div>
+            </div>
+          </section>
+
+          <!-- Card 2: Additional Information -->
+          <section aria-labelledby="additional-info-heading" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant/60">
+              <span class="w-9 h-9 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">info</span>
+              </span>
+              <h2 id="additional-info-heading" class="font-headline text-headline-sm text-light-primary" data-design-text-token="headline-sm">Additional Information</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="company-location" class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Company Location</label>
+                <input id="company-location" name="company_location" type="text" value="Islamabad, Pakistan" class="w-full px-gutter-md py-2.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-secondary focus:ring-1 focus:ring-light-secondary transition-colors duration-state-change ease-state-change">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="social-linkedin" class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Social Media Links — LinkedIn</label>
+                <input id="social-linkedin" name="social_linkedin" type="url" value="https://www.linkedin.com/company/systemsltd" class="w-full px-gutter-md py-2.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-secondary focus:ring-1 focus:ring-light-secondary transition-colors duration-state-change ease-state-change">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="social-github" class="font-label text-label-md text-light-primary" data-design-text-token="label-md">GitHub / Engineering Blog</label>
+                <input id="social-github" name="social_github" type="url" value="https://github.com/systemsltd-engineering" class="w-full px-gutter-md py-2.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-secondary focus:ring-1 focus:ring-light-secondary transition-colors duration-state-change ease-state-change">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="social-twitter" class="font-label text-label-md text-light-primary" data-design-text-token="label-md">X / Twitter</label>
+                <input id="social-twitter" name="social_twitter" type="url" value="https://x.com/systemsltd" class="w-full px-gutter-md py-2.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-secondary focus:ring-1 focus:ring-light-secondary transition-colors duration-state-change ease-state-change">
+              </div>
+
+              <div class="sm:col-span-2 flex flex-col gap-gutter-xs">
+                <label for="about-company" class="font-label text-label-md text-light-primary" data-design-text-token="label-md">About Company</label>
+                <textarea id="about-company" name="about_company" rows="4" class="w-full px-gutter-md py-2.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-secondary focus:ring-1 focus:ring-light-secondary transition-colors duration-state-change ease-state-change">At Systems Limited, we invest heavily in emerging tech talent through our structured Graduate Trainee and Summer Internship programs at BIIT. Fresh graduates join cross-functional engineering squads working on full-stack web applications, AI-driven analytics, and enterprise cloud platforms with dedicated mentorship.</textarea>
+              </div>
+            </div>
+          </section>
+
+          <!-- Primary Form Actions -->
+          <div class="flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-gutter-sm">
+            <a href="../company-dashboard/CompanyDashboard.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-lg py-2.5 rounded bg-light-surface text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low hover:border-light-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Cancel</span>
+            </a>
+
+            <button id="save-changes-btn" type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">save</span>
+              <span data-design-text-token="label-lg">Save Changes</span>
+            </button>
+          </div>
+
+        </form>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggleBtn = document.getElementById('sidebar-toggle-btn');
+      var mobileSidebar = document.getElementById('mobile-sidebar');
+      var toggleIcon = document.getElementById('sidebar-toggle-icon');
+
+      if (toggleBtn && mobileSidebar && toggleIcon) {
+        toggleBtn.addEventListener('click', function () {
+          var isHidden = mobileSidebar.hasAttribute('hidden');
+          if (isHidden) {
+            mobileSidebar.removeAttribute('hidden');
+            toggleBtn.setAttribute('aria-expanded', 'true');
+            toggleIcon.textContent = 'close';
+          } else {
+            mobileSidebar.setAttribute('hidden', '');
+            toggleBtn.setAttribute('aria-expanded', 'false');
+            toggleIcon.textContent = 'menu';
+          }
+        });
+      }
+
+      var profileBtn = document.getElementById('profile-menu-btn');
+      var profileDropdown = document.getElementById('profile-dropdown');
+      if (profileBtn && profileDropdown) {
+        profileBtn.addEventListener('click', function () {
+          var isHidden = profileDropdown.hasAttribute('hidden');
+          if (isHidden) {
+            profileDropdown.removeAttribute('hidden');
+            profileBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            profileDropdown.setAttribute('hidden', '');
+            profileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var editProfileBtn = document.getElementById('edit-profile-btn');
+      var companyNameInput = document.getElementById('company-name');
+      if (editProfileBtn && companyNameInput) {
+        editProfileBtn.addEventListener('click', function () {
+          companyNameInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          companyNameInput.focus();
+        });
+      }
+
+      var logoInput = document.getElementById('company-logo-input');
+      var removeLogoBtn = document.getElementById('remove-logo-btn');
+      var summaryLogoImg = document.getElementById('summary-logo-img');
+      var summaryLogoInitials = document.getElementById('summary-logo-initials');
+      var formLogoImg = document.getElementById('form-logo-img');
+      var formLogoInitials = document.getElementById('form-logo-initials');
+
+      if (logoInput) {
+        logoInput.addEventListener('change', function (e) {
+          var file = e.target.files && e.target.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            var src = ev.target.result;
+            [summaryLogoImg, formLogoImg].forEach(function (img) {
+              if (img) {
+                img.src = src;
+                img.removeAttribute('hidden');
+              }
+            });
+            [summaryLogoInitials, formLogoInitials].forEach(function (el) {
+              if (el) el.setAttribute('hidden', '');
+            });
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      if (removeLogoBtn) {
+        removeLogoBtn.addEventListener('click', function () {
+          if (logoInput) logoInput.value = '';
+          [summaryLogoImg, formLogoImg].forEach(function (img) {
+            if (img) {
+              img.src = '';
+              img.setAttribute('hidden', '');
+            }
+          });
+          [summaryLogoInitials, formLogoInitials].forEach(function (el) {
+            if (el) el.removeAttribute('hidden');
+          });
+        });
+      }
+
+      var form = document.getElementById('company-profile-form');
+      var saveBanner = document.getElementById('save-banner');
+      var dismissBannerBtn = document.getElementById('dismiss-banner-btn');
+
+      if (form && saveBanner) {
+        form.addEventListener('submit', function () {
+          var nameVal = document.getElementById('company-name').value.trim() || 'Systems Limited';
+          var industryVal = document.getElementById('industry').value;
+          var websiteVal = document.getElementById('company-website').value.trim() || 'https://www.systemsltd.com';
+          var locationVal = document.getElementById('company-location').value.trim() || 'Islamabad, Pakistan';
+          var sizeVal = document.getElementById('company-size').value;
+
+          document.getElementById('summary-company-name').textContent = nameVal;
+          document.getElementById('summary-industry').textContent = industryVal;
+          document.getElementById('summary-website-link').href = websiteVal;
+          document.getElementById('summary-website-text').textContent = websiteVal.replace(/^https?:\/\//, '');
+          document.getElementById('summary-location-text').textContent = locationVal;
+          document.getElementById('summary-size-text').textContent = sizeVal;
+
+          saveBanner.removeAttribute('hidden');
+          saveBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      }
+
+      if (dismissBannerBtn && saveBanner) {
+        dismissBannerBtn.addEventListener('click', function () {
+          saveBanner.setAttribute('hidden', '');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

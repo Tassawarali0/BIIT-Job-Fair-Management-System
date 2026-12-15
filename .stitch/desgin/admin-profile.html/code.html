@@ -1,0 +1,782 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Profile — BIIT Job Fair</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#001539',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#102A56',
+        'light-on-primary-container': '#D8E2FF',
+        'light-secondary': '#0051D5',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DBE1FF',
+        'light-on-secondary-container': '#00174B',
+        'light-tertiary': '#291000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#482000',
+        'light-on-tertiary-container': '#FFDCC6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#191C1E',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#D8DADC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F9FB',
+        'light-surface-container': '#EFF1F3',
+        'light-surface-container-high': '#E6E8EA',
+        'light-surface-container-highest': '#E0E3E5',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E1E2EC',
+        'light-on-surface-variant': '#44474F',
+        'light-outline': '#747780',
+        'light-outline-variant': '#C4C6D0',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EFF1F3',
+        'light-inverse-primary': '#B0C6FC',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B0C6FC',
+        'dark-on-primary': '#162F5B',
+        'dark-primary-container': '#102A56',
+        'dark-on-primary-container': '#D8E2FF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#002A78',
+        'dark-secondary-container': '#0053DB',
+        'dark-on-secondary-container': '#DBE1FF',
+        'dark-tertiary': '#FDB789',
+        'dark-on-tertiary': '#4F2503',
+        'dark-tertiary-container': '#482000',
+        'dark-on-tertiary-container': '#FFDCC6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101415',
+        'dark-on-background': '#E0E3E5',
+        'dark-surface': '#101415',
+        'dark-surface-dim': '#101415',
+        'dark-surface-bright': '#363A3B',
+        'dark-surface-container-lowest': '#0B0F10',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#272A2C',
+        'dark-surface-container-highest': '#323537',
+        'dark-on-surface': '#E0E3E5',
+        'dark-surface-variant': '#44474F',
+        'dark-on-surface-variant': '#C4C6D0',
+        'dark-outline': '#8E909A',
+        'dark-outline-variant': '#44474F',
+        'dark-inverse-surface': '#E0E3E5',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#485E8D',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-surface-container-low" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Desktop Sidebar -->
+    <aside aria-label="Admin navigation" class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 min-h-[1024px] bg-light-surface border-r border-light-outline-variant justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg p-gutter-md">
+        <!-- Brand -->
+        <a href="../screens/biit-job-fair-landing/BiitJobFairLanding.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary">
+          <span class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">school</span>
+          </span>
+          <span class="font-headline text-headline-sm text-light-primary tracking-tight" data-design-text-token="headline-sm">BIIT JOB FAIR</span>
+        </a>
+
+        <!-- Nav Links -->
+        <nav class="flex flex-col gap-gutter-xs">
+          <a href="admin-dashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-md">Dashboard</span>
+          </a>
+          <a href="admin-manage-students.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">school</span>
+            <span data-design-text-token="label-md">Manage Students</span>
+          </a>
+          <a href="admin-manage-companies.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">apartment</span>
+            <span data-design-text-token="label-md">Manage Companies</span>
+          </a>
+          <a href="admin-manage-jobs.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">work</span>
+            <span data-design-text-token="label-md">Manage Jobs</span>
+          </a>
+          <a href="admin-manage-applications.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">assignment</span>
+            <span data-design-text-token="label-md">Applications</span>
+          </a>
+          <a href="admin-manage-interviews.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">event</span>
+            <span data-design-text-token="label-md">Interviews</span>
+          </a>
+          <a href="admin-reports-analytics.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-md">Reports</span>
+          </a>
+          <a href="admin-settings.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-md">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Logout -->
+      <div class="p-gutter-md border-t border-light-outline-variant">
+        <button type="button" data-logout-trigger class="w-full text-left flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-error-container hover:text-light-on-error-container font-label text-label-md transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Navbar -->
+      <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+        <div class="px-gutter-md sm:px-gutter-lg lg:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <!-- Mobile Sidebar Toggle -->
+            <button id="sidebar-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation sidebar" aria-expanded="false" aria-controls="mobile-sidebar" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary shrink-0">
+              <span id="sidebar-toggle-icon" class="material-symbols-outlined text-headline-sm" aria-hidden="true">menu</span>
+            </button>
+
+            <div class="min-w-0">
+              <span class="font-headline text-headline-sm text-light-primary truncate block" data-design-text-token="headline-sm">Admin Profile</span>
+            </div>
+          </div>
+
+          <!-- Header Actions: Notification + Admin Profile Menu -->
+          <div class="flex items-center gap-gutter-sm sm:gap-gutter-md shrink-0">
+            <button type="button" aria-label="View system notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">notifications</span>
+              <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-light-secondary" aria-hidden="true"></span>
+            </button>
+
+            <div class="relative">
+              <button id="profile-menu-btn" type="button" aria-expanded="false" aria-controls="profile-dropdown" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded bg-light-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary transition-colors duration-state-change ease-state-change">
+                <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-label-md shrink-0">AD</span>
+                <span class="hidden sm:flex flex-col items-start text-left">
+                  <span class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Dr. Tariq Mehmood</span>
+                  <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Portal Administrator</span>
+                </span>
+                <span class="material-symbols-outlined text-body-lg text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+              </button>
+
+              <div id="profile-dropdown" hidden class="absolute right-0 mt-2 w-52 rounded-md bg-light-surface border border-light-outline-variant shadow-md py-1 z-40">
+                <a href="/admin/profile" class="flex items-center gap-gutter-sm px-gutter-md py-2 font-body text-body-sm text-light-primary bg-light-surface-container-low font-medium">
+                  <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">person</span>
+                  <span>My Profile</span>
+                </a>
+                <a href="/admin/settings" class="flex items-center gap-gutter-sm px-gutter-md py-2 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low">
+                  <span class="material-symbols-outlined text-body-md text-light-on-surface-variant" aria-hidden="true">manage_accounts</span>
+                  <span>Account Settings</span>
+                </a>
+                <a href="/admin/profile#account-security" class="flex items-center gap-gutter-sm px-gutter-md py-2 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low">
+                  <span class="material-symbols-outlined text-body-md text-light-on-surface-variant" aria-hidden="true">key</span>
+                  <span>Change Password</span>
+                </a>
+                <div class="my-1 border-t border-light-outline-variant"></div>
+                <button type="button" data-logout-trigger class="w-full text-left flex items-center gap-gutter-sm px-gutter-md py-2 font-body text-body-sm text-light-error hover:bg-light-error-container">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">logout</span>
+                  <span>Logout</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Drawer Navigation -->
+        <div id="mobile-sidebar" hidden class="lg:hidden border-t border-light-outline-variant bg-light-surface px-gutter-md py-gutter-md">
+          <nav aria-label="Mobile admin navigation" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-xs">
+            <a href="admin-dashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">dashboard</span>
+              <span>Dashboard</span>
+            </a>
+            <a href="admin-manage-students.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">school</span>
+              <span>Manage Students</span>
+            </a>
+            <a href="admin-manage-companies.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">apartment</span>
+              <span>Manage Companies</span>
+            </a>
+            <a href="admin-manage-jobs.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">work</span>
+              <span>Manage Jobs</span>
+            </a>
+            <a href="admin-manage-applications.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">assignment</span>
+              <span>Applications</span>
+            </a>
+            <a href="admin-manage-interviews.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">event</span>
+              <span>Interviews</span>
+            </a>
+            <a href="admin-reports-analytics.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">bar_chart</span>
+              <span>Reports</span>
+            </a>
+            <a href="admin-settings.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">settings</span>
+              <span>Settings</span>
+            </a>
+            <button type="button" data-logout-trigger class="sm:col-span-2 w-full text-left flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-error hover:bg-light-error-container font-label text-label-md border-t border-light-outline-variant mt-gutter-xs pt-gutter-sm">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">logout</span>
+              <span>Logout</span>
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main id="admin-profile" class="flex-1 p-gutter-md sm:p-gutter-lg max-w-6xl w-full mx-auto flex flex-col gap-gutter-lg">
+
+        <!-- Back to Dashboard -->
+        <div>
+          <a href="admin-dashboard.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-secondary hover:underline">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
+            <span>Back to Dashboard</span>
+          </a>
+        </div>
+
+        <!-- Page Heading + Edit Profile CTA -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-light-primary" data-design-text-token="headline-lg">Admin Profile</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Manage your administrator identity, contact information, password security, and account activity.</p>
+          </div>
+
+          <button type="button" id="edit-profile-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors shrink-0 self-start sm:self-auto">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">edit</span>
+            <span data-design-text-token="label-md">Edit Profile</span>
+          </button>
+        </div>
+
+        <!-- Confirmation / Validation Banner -->
+        <div id="profile-banner" hidden role="status" class="px-gutter-md py-3 rounded-md bg-light-secondary-container text-light-on-secondary-container border border-light-secondary/30 flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span id="profile-banner-icon" class="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">check_circle</span>
+            <span id="profile-banner-text" class="font-body text-body-sm">Profile updated successfully.</span>
+          </div>
+          <button id="profile-banner-close" type="button" aria-label="Dismiss notification" class="p-1 rounded hover:bg-light-surface/40 shrink-0">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- 1. Profile Overview -->
+        <section aria-labelledby="profile-overview-heading" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md sm:p-gutter-lg flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-md">
+            <div class="relative shrink-0 self-start sm:self-auto">
+              <div id="overview-avatar" class="w-20 h-20 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-headline-md overflow-hidden">
+                <span id="overview-avatar-initials">TM</span>
+                <img id="overview-avatar-img" hidden src alt="Admin profile picture" class="w-full h-full object-cover">
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <h2 id="profile-overview-heading" class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">Dr. Tariq Mehmood</h2>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-light-secondary" aria-hidden="true"></span>
+                  <span>Active</span>
+                </span>
+              </div>
+              <div class="flex flex-wrap items-center gap-x-gutter-md gap-y-1 font-body text-body-sm text-light-on-surface-variant">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">badge</span>
+                  <span>Portal Administrator</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">mail</span>
+                  <span id="overview-email">tariq.mehmood@biit.edu.pk</span>
+                </span>
+              </div>
+              <span id="avatar-status-note" class="font-body text-label-sm text-light-on-surface-variant">Last login: Dec 13, 2026 at 09:14 AM</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+            <label class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-light-surface border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-low cursor-pointer transition-colors">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">photo_camera</span>
+              <span>Upload Picture</span>
+              <input id="profile-pic-input" type="file" accept="image/png,image/jpeg" class="sr-only">
+            </label>
+            <button id="remove-pic-btn" type="button" class="px-gutter-sm py-2 rounded text-light-on-surface-variant hover:text-light-error font-label text-label-sm transition-colors">Remove</button>
+          </div>
+        </section>
+
+        <!-- 2. Personal Information & 3. Account Security -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+
+          <!-- Personal Information -->
+          <section aria-labelledby="personal-info-heading" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md h-full">
+            <div class="flex items-center gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+              <span class="w-10 h-10 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">contact_page</span>
+              </span>
+              <div>
+                <h2 id="personal-info-heading" class="font-headline text-headline-sm text-light-primary" data-design-text-token="headline-sm">Personal Information</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Update your name, contact phone, email, and campus office address.</p>
+              </div>
+            </div>
+
+            <form id="personal-info-form" novalidate class="flex flex-col gap-gutter-md flex-1">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm text-light-on-surface">Full Name <span class="text-light-error">*</span></span>
+                <input id="input-full-name" type="text" required value="Dr. Tariq Mehmood" class="px-gutter-sm py-2 rounded border border-light-outline-variant font-body text-body-sm bg-light-surface focus:border-light-secondary focus:ring-1 focus:ring-light-secondary">
+                <span id="err-full-name" hidden class="font-body text-label-sm text-light-error">Full Name is required.</span>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm text-light-on-surface">Phone Number <span class="text-light-error">*</span></span>
+                <input id="input-phone" type="tel" required value="+92 300 5128490" class="px-gutter-sm py-2 rounded border border-light-outline-variant font-body text-body-sm bg-light-surface focus:border-light-secondary focus:ring-1 focus:ring-light-secondary">
+                <span id="err-phone" hidden class="font-body text-label-sm text-light-error">Enter a valid phone number.</span>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm text-light-on-surface">Email Address <span class="text-light-error">*</span></span>
+                <input id="input-email" type="email" required value="tariq.mehmood@biit.edu.pk" class="px-gutter-sm py-2 rounded border border-light-outline-variant font-body text-body-sm bg-light-surface focus:border-light-secondary focus:ring-1 focus:ring-light-secondary">
+                <span id="err-email" hidden class="font-body text-label-sm text-light-error">Enter a valid email address.</span>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm text-light-on-surface">Address <span class="text-light-error">*</span></span>
+                <textarea id="input-address" rows="2" required class="px-gutter-sm py-2 rounded border border-light-outline-variant font-body text-body-sm bg-light-surface focus:border-light-secondary focus:ring-1 focus:ring-light-secondary">Faculty Block B, BIIT Main Campus, 6th Road, Satellite Town, Rawalpindi</textarea>
+                <span id="err-address" hidden class="font-body text-label-sm text-light-error">Address is required.</span>
+              </label>
+
+              <div class="flex flex-wrap items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant mt-auto">
+                <button type="reset" id="cancel-profile-btn" class="px-gutter-md py-2 rounded bg-light-surface border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-low">Reset</button>
+                <button type="submit" id="save-profile-btn" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container transition-colors">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">save</span>
+                  <span>Save Changes</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Account Security -->
+          <section aria-labelledby="account-security-heading" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md h-full">
+            <div class="flex items-center gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+              <span class="w-10 h-10 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">lock</span>
+              </span>
+              <div>
+                <h2 id="account-security-heading" class="font-headline text-headline-sm text-light-primary" data-design-text-token="headline-sm">Account Security</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Change your administrator password to keep portal access secure.</p>
+              </div>
+            </div>
+
+            <form id="security-password-form" novalidate class="flex flex-col gap-gutter-md flex-1">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm text-light-on-surface">Current Password <span class="text-light-error">*</span></span>
+                <input id="pw-current" type="password" autocomplete="current-password" placeholder="Enter current password" class="px-gutter-sm py-2 rounded border border-light-outline-variant font-body text-body-sm bg-light-surface focus:border-light-secondary focus:ring-1 focus:ring-light-secondary">
+                <span id="err-pw-current" hidden class="font-body text-label-sm text-light-error">Current password is required.</span>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm text-light-on-surface">New Password <span class="text-light-error">*</span></span>
+                <input id="pw-new" type="password" autocomplete="new-password" placeholder="Minimum 8 characters" class="px-gutter-sm py-2 rounded border border-light-outline-variant font-body text-body-sm bg-light-surface focus:border-light-secondary focus:ring-1 focus:ring-light-secondary">
+                <span id="err-pw-new" hidden class="font-body text-label-sm text-light-error">New password must be at least 8 characters.</span>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm text-light-on-surface">Confirm New Password <span class="text-light-error">*</span></span>
+                <input id="pw-confirm" type="password" autocomplete="new-password" placeholder="Re-enter new password" class="px-gutter-sm py-2 rounded border border-light-outline-variant font-body text-body-sm bg-light-surface focus:border-light-secondary focus:ring-1 focus:ring-light-secondary">
+                <span id="err-pw-confirm" hidden class="font-body text-label-sm text-light-error">Passwords do not match.</span>
+              </label>
+
+              <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-lg text-light-secondary shrink-0" aria-hidden="true">verified_user</span>
+                <span class="font-body text-label-sm text-light-on-surface-variant">Two-Factor Authentication is enabled for this administrator account.</span>
+              </div>
+
+              <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant mt-auto">
+                <button type="submit" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container transition-colors">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">key</span>
+                  <span>Change Password</span>
+                </button>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <!-- 4. Account Activity -->
+        <section aria-labelledby="account-activity-heading" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-10 h-10 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">history</span>
+              </span>
+              <div>
+                <h2 id="account-activity-heading" class="font-headline text-headline-sm text-light-primary" data-design-text-token="headline-sm">Account Activity</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Recent sign-in sessions and administrative audit actions.</p>
+              </div>
+            </div>
+            <div class="px-gutter-sm py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-label-sm text-light-on-surface-variant tabular-nums">
+              Last Login Date: <span class="font-label text-light-primary">Dec 13, 2026 — 09:14 AM</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+            <!-- Recent Login History -->
+            <div class="flex flex-col gap-gutter-sm">
+              <h3 class="font-label text-label-md text-light-primary">Recent Login History</h3>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="material-symbols-outlined text-body-lg text-light-secondary shrink-0" aria-hidden="true">laptop_mac</span>
+                    <div class="flex flex-col min-w-0">
+                      <span class="font-label text-label-sm text-light-primary truncate">Chrome on Windows 11 — Rawalpindi</span>
+                      <span class="font-body text-label-sm text-light-on-surface-variant tabular-nums">Dec 13, 2026 • 09:14 AM</span>
+                    </div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm shrink-0">Current</span>
+                </div>
+
+                <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="material-symbols-outlined text-body-lg text-light-on-surface-variant shrink-0" aria-hidden="true">desktop_windows</span>
+                    <div class="flex flex-col min-w-0">
+                      <span class="font-label text-label-sm text-light-primary truncate">Edge on Windows 11 — BIIT Campus</span>
+                      <span class="font-body text-label-sm text-light-on-surface-variant tabular-nums">Dec 12, 2026 • 04:42 PM</span>
+                    </div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm shrink-0">Verified</span>
+                </div>
+
+                <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="material-symbols-outlined text-body-lg text-light-on-surface-variant shrink-0" aria-hidden="true">smartphone</span>
+                    <div class="flex flex-col min-w-0">
+                      <span class="font-label text-label-sm text-light-primary truncate">Safari on iOS — Islamabad</span>
+                      <span class="font-body text-label-sm text-light-on-surface-variant tabular-nums">Dec 11, 2026 • 08:19 PM</span>
+                    </div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm shrink-0">Verified</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recent Admin Activities -->
+            <div class="flex flex-col gap-gutter-sm">
+              <h3 class="font-label text-label-md text-light-primary">Recent Admin Activities</h3>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="material-symbols-outlined text-body-lg text-light-secondary shrink-0" aria-hidden="true">verified</span>
+                    <div class="flex flex-col min-w-0">
+                      <span class="font-label text-label-sm text-light-primary truncate">Approved Systems Limited company profile</span>
+                      <span class="font-body text-label-sm text-light-on-surface-variant">Manage Companies</span>
+                    </div>
+                  </div>
+                  <span class="font-body text-label-sm text-light-on-surface-variant tabular-nums shrink-0">10:30 AM</span>
+                </div>
+
+                <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="material-symbols-outlined text-body-lg text-light-primary shrink-0" aria-hidden="true">event_available</span>
+                    <div class="flex flex-col min-w-0">
+                      <span class="font-label text-label-sm text-light-primary truncate">Scheduled 4 interview slots for Arbisof</span>
+                      <span class="font-body text-label-sm text-light-on-surface-variant">Manage Interviews</span>
+                    </div>
+                  </div>
+                  <span class="font-body text-label-sm text-light-on-surface-variant tabular-nums shrink-0">Yesterday</span>
+                </div>
+
+                <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="material-symbols-outlined text-body-lg text-light-primary shrink-0" aria-hidden="true">download</span>
+                    <div class="flex flex-col min-w-0">
+                      <span class="font-label text-label-sm text-light-primary truncate">Exported Q4 placement summary CSV</span>
+                      <span class="font-body text-label-sm text-light-on-surface-variant">Reports &amp; Analytics</span>
+                    </div>
+                  </div>
+                  <span class="font-body text-label-sm text-light-on-surface-variant tabular-nums shrink-0">Dec 11</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Mobile sidebar toggle
+      var sidebarBtn = document.getElementById('sidebar-toggle-btn');
+      var mobileSidebar = document.getElementById('mobile-sidebar');
+      var sidebarIcon = document.getElementById('sidebar-toggle-icon');
+      if (sidebarBtn && mobileSidebar) {
+        sidebarBtn.addEventListener('click', function () {
+          var isHidden = mobileSidebar.hasAttribute('hidden');
+          if (isHidden) {
+            mobileSidebar.removeAttribute('hidden');
+            sidebarBtn.setAttribute('aria-expanded', 'true');
+            if (sidebarIcon) sidebarIcon.textContent = 'close';
+          } else {
+            mobileSidebar.setAttribute('hidden', '');
+            sidebarBtn.setAttribute('aria-expanded', 'false');
+            if (sidebarIcon) sidebarIcon.textContent = 'menu';
+          }
+        });
+      }
+
+      // Profile dropdown toggle
+      var profileBtn = document.getElementById('profile-menu-btn');
+      var profileDropdown = document.getElementById('profile-dropdown');
+      if (profileBtn && profileDropdown) {
+        profileBtn.addEventListener('click', function () {
+          var isHidden = profileDropdown.hasAttribute('hidden');
+          if (isHidden) {
+            profileDropdown.removeAttribute('hidden');
+            profileBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            profileDropdown.setAttribute('hidden', '');
+            profileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      // Banner helper
+      var banner = document.getElementById('profile-banner');
+      var bannerIcon = document.getElementById('profile-banner-icon');
+      var bannerText = document.getElementById('profile-banner-text');
+      var bannerClose = document.getElementById('profile-banner-close');
+
+      function showBanner(msg, isError) {
+        if (!banner || !bannerText) return;
+        bannerText.textContent = msg;
+        if (isError) {
+          banner.className = 'px-gutter-md py-3 rounded-md bg-light-error-container text-light-on-error-container border border-light-error/30 flex items-center justify-between gap-gutter-sm';
+          if (bannerIcon) bannerIcon.textContent = 'error';
+        } else {
+          banner.className = 'px-gutter-md py-3 rounded-md bg-light-secondary-container text-light-on-secondary-container border border-light-secondary/30 flex items-center justify-between gap-gutter-sm';
+          if (bannerIcon) bannerIcon.textContent = 'check_circle';
+        }
+        banner.removeAttribute('hidden');
+        banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      if (bannerClose && banner) {
+        bannerClose.addEventListener('click', function () {
+          banner.setAttribute('hidden', '');
+        });
+      }
+
+      // Edit Profile button focuses Personal Information section
+      var editProfileBtn = document.getElementById('edit-profile-btn');
+      var fullNameInput = document.getElementById('input-full-name');
+      if (editProfileBtn && fullNameInput) {
+        editProfileBtn.addEventListener('click', function () {
+          fullNameInput.focus();
+          fullNameInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      }
+
+      // Profile Picture Upload & Remove
+      var picInput = document.getElementById('profile-pic-input');
+      var removePicBtn = document.getElementById('remove-pic-btn');
+      var avatarImg = document.getElementById('overview-avatar-img');
+      var avatarInitials = document.getElementById('overview-avatar-initials');
+
+      if (picInput) {
+        picInput.addEventListener('change', function () {
+          if (picInput.files && picInput.files[0]) {
+            var reader = new FileReader();
+            reader.onload = function (e) {
+              if (avatarImg && avatarInitials) {
+                avatarImg.src = e.target.result;
+                avatarImg.removeAttribute('hidden');
+                avatarInitials.setAttribute('hidden', '');
+                showBanner('Profile picture updated.', false);
+              }
+            };
+            reader.readAsDataURL(picInput.files[0]);
+          }
+        });
+      }
+
+      if (removePicBtn) {
+        removePicBtn.addEventListener('click', function () {
+          if (picInput) picInput.value = '';
+          if (avatarImg && avatarInitials) {
+            avatarImg.setAttribute('hidden', '');
+            avatarImg.src = '';
+            avatarInitials.removeAttribute('hidden');
+            showBanner('Profile picture removed. Using administrator initials.', false);
+          }
+        });
+      }
+
+      function setErr(id, show) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        if (show) el.removeAttribute('hidden');
+        else el.setAttribute('hidden', '');
+      }
+
+      function isValidEmail(v) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+      }
+
+      // Personal Information Form Validation
+      var personalForm = document.getElementById('personal-info-form');
+      if (personalForm) {
+        personalForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var name = document.getElementById('input-full-name').value.trim();
+          var phone = document.getElementById('input-phone').value.trim();
+          var email = document.getElementById('input-email').value.trim();
+          var addr = document.getElementById('input-address').value.trim();
+
+          var ok = true;
+          setErr('err-full-name', !name);
+          if (!name) ok = false;
+
+          setErr('err-phone', phone.length < 7);
+          if (phone.length < 7) ok = false;
+
+          setErr('err-email', !isValidEmail(email));
+          if (!isValidEmail(email)) ok = false;
+
+          setErr('err-address', !addr);
+          if (!addr) ok = false;
+
+          if (!ok) {
+            showBanner('Please fix the highlighted fields in Personal Information.', true);
+            return;
+          }
+
+          var overviewName = document.getElementById('profile-overview-heading');
+          var overviewEmail = document.getElementById('overview-email');
+          if (overviewName) overviewName.textContent = name;
+          if (overviewEmail) overviewEmail.textContent = email;
+
+          showBanner('Personal information saved successfully.', false);
+        });
+      }
+
+      // Security Password Form Validation
+      var securityForm = document.getElementById('security-password-form');
+      if (securityForm) {
+        securityForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var curr = document.getElementById('pw-current').value;
+          var next = document.getElementById('pw-new').value;
+          var conf = document.getElementById('pw-confirm').value;
+
+          var ok = true;
+          setErr('err-pw-current', !curr);
+          if (!curr) ok = false;
+
+          setErr('err-pw-new', next.length < 8);
+          if (next.length < 8) ok = false;
+
+          setErr('err-pw-confirm', next !== conf || !conf);
+          if (next !== conf || !conf) ok = false;
+
+          if (!ok) {
+            showBanner('Please check your password fields and try again.', true);
+            return;
+          }
+
+          securityForm.reset();
+          showBanner('Administrator password updated successfully.', false);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

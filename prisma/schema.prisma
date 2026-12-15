@@ -1,0 +1,182 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              String            @id @default(cuid())
+  email           String            @unique
+  passwordHash    String
+  role            String
+  status          String            @default("active")
+  avatarUrl       String?           @db.Text
+  name            String?
+  phone           String?
+  address         String?           @db.Text
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  studentProfile  StudentProfile?
+  companyProfile  CompanyProfile?
+  notifications   Notification[]
+  adminActivities AdminActivityLog[]
+
+  @@index([role])
+}
+
+model CompanyProfile {
+  id              String      @id
+  userId          String?     @unique
+  user            User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  companyName     String
+  officialEmail   String
+  contactNumber   String
+  industry        String
+  website         String
+  companySize     String
+  establishedYear Int
+  address         String   @db.Text
+  description     String   @db.Text
+  location        String
+  linkedin        String
+  github          String
+  twitter         String
+  about           String   @db.Text
+  logoUrl         String?     @db.Text
+  twoFactor       Boolean  @default(false)
+  notificationPrefs Json?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  jobs            Job[]
+  interviews      Interview[]
+}
+
+model StudentProfile {
+  id              String        @id @default(cuid())
+  userId          String?       @unique
+  user            User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
+  email           String        @unique
+  fullName        String
+  phone           String
+  university      String
+  degreeProgram   String
+  currentSemester String
+  graduationYear  Int
+  city            String
+  registrationNo  String?
+  cgpa            Float?
+  careerObjective String   @db.Text
+  skills          String
+  experience      String   @db.Text
+  linkedin        String
+  github          String
+  photoUrl        String?  @db.Text
+  cvDataUrl       String?  @db.Text
+  cvName          String?
+  cvSize          Int?
+  cvUploadedAt    DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  applications Application[]
+  interviews   Interview[]
+}
+
+model Job {
+  id              String      @id @default(cuid())
+  title           String
+  company         String
+  companyId       String?
+  companyProfile  CompanyProfile? @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  category        String?
+  type            String
+  location        String
+  workMode        String
+  skills          String[]
+  vacancies       Int         @default(1)
+  salaryRange     String?
+  deadline        DateTime?
+  minQualification String?
+  minSemester     String?
+  description     String?     @db.Text
+  responsibilities String?    @db.Text
+  requirements    String?     @db.Text
+  status          String      @default("active")
+  postedAt        DateTime    @default(now())
+
+  applications Application[]
+  interviews   Interview[]
+
+  @@index([status])
+  @@index([companyId])
+}
+
+model Application {
+  id        String         @id @default(cuid())
+  studentId String
+  student   StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  jobId     String
+  job       Job            @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  status    String         @default("Under Review")
+  appliedAt DateTime       @default(now())
+  interviews Interview[]
+
+  @@unique([studentId, jobId])
+  @@index([studentId])
+  @@index([jobId])
+}
+
+model Interview {
+  id            String         @id @default(cuid())
+  studentId     String
+  student       StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  applicationId String?
+  application   Application?   @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+  jobId         String?
+  job           Job?           @relation(fields: [jobId], references: [id], onDelete: SetNull)
+  companyId     String?
+  companyProfile CompanyProfile? @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  jobTitle      String
+  company       String
+  mode          String
+  location      String?
+  notes         String?        @db.Text
+  scheduledAt   DateTime
+  status        String         @default("Scheduled")
+  createdAt     DateTime       @default(now())
+
+  @@index([studentId])
+  @@index([companyId])
+  @@index([applicationId])
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  message   String   @db.Text
+  icon      String   @default("notifications")
+  relatedId String?
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([userId, read])
+}
+
+model AdminActivityLog {
+  id         String   @id @default(cuid())
+  adminId    String
+  admin      User     @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  action     String
+  targetType String?
+  targetId   String?
+  details    Json?
+  createdAt  DateTime @default(now())
+
+  @@index([adminId])
+  @@index([createdAt])
+}

@@ -1,0 +1,673 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Profile — BIIT Job Fair</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#001539',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#102A56',
+        'light-on-primary-container': '#D8E2FF',
+        'light-secondary': '#0051D5',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DBE1FF',
+        'light-on-secondary-container': '#00174B',
+        'light-tertiary': '#291000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#482000',
+        'light-on-tertiary-container': '#FFDCC6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#191C1E',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#D8DADC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F9FB',
+        'light-surface-container': '#EFF1F3',
+        'light-surface-container-high': '#E6E8EA',
+        'light-surface-container-highest': '#E0E3E5',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E1E2EC',
+        'light-on-surface-variant': '#44474F',
+        'light-outline': '#747780',
+        'light-outline-variant': '#C4C6D0',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EFF1F3',
+        'light-inverse-primary': '#B0C6FC',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B0C6FC',
+        'dark-on-primary': '#162F5B',
+        'dark-primary-container': '#102A56',
+        'dark-on-primary-container': '#D8E2FF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#002A78',
+        'dark-secondary-container': '#0053DB',
+        'dark-on-secondary-container': '#DBE1FF',
+        'dark-tertiary': '#FDB789',
+        'dark-on-tertiary': '#4F2503',
+        'dark-tertiary-container': '#482000',
+        'dark-on-tertiary-container': '#FFDCC6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101415',
+        'dark-on-background': '#E0E3E5',
+        'dark-surface': '#101415',
+        'dark-surface-dim': '#101415',
+        'dark-surface-bright': '#363A3B',
+        'dark-surface-container-lowest': '#0B0F10',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#272A2C',
+        'dark-surface-container-highest': '#323537',
+        'dark-on-surface': '#E0E3E5',
+        'dark-surface-variant': '#44474F',
+        'dark-on-surface-variant': '#C4C6D0',
+        'dark-outline': '#8E909A',
+        'dark-outline-variant': '#44474F',
+        'dark-inverse-surface': '#E0E3E5',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#485E8D',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-surface-container-low" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Desktop Sidebar -->
+    <aside aria-label="Student navigation" class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 min-h-[1024px] bg-light-surface border-r border-light-outline-variant justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg p-gutter-md">
+        <!-- Brand -->
+        <a href="../biit-job-fair-landing/BiitJobFairLanding.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary">
+          <span class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">school</span>
+          </span>
+          <span class="font-headline text-headline-sm text-light-primary tracking-tight" data-design-text-token="headline-sm">BIIT JOB FAIR</span>
+        </a>
+
+        <!-- Nav Links -->
+        <nav class="flex flex-col gap-gutter-xs">
+          <a href="../student-dashboard/StudentDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-md">Dashboard</span>
+          </a>
+          <a href="#my-profile" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">person</span>
+            <span data-design-text-token="label-md">My Profile</span>
+          </a>
+          <a href="../student-dashboard/StudentDashboard.html#recommended-jobs" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">work</span>
+            <span data-design-text-token="label-md">Browse Jobs</span>
+          </a>
+          <a href="../student-dashboard/StudentDashboard.html#recent-apps-heading" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">assignment</span>
+              <span data-design-text-token="label-md">My Applications</span>
+            </span>
+            <span class="px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">6</span>
+          </a>
+          <a href="../student-dashboard/StudentDashboard.html#upcoming-interviews-heading" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">event</span>
+            <span data-design-text-token="label-md">Interviews</span>
+          </a>
+          <a href="#notifications" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">notifications</span>
+              <span data-design-text-token="label-md">Notifications</span>
+            </span>
+            <span class="w-2 h-2 rounded-full bg-light-secondary" aria-hidden="true"></span>
+          </a>
+          <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-md">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Logout -->
+      <div class="p-gutter-md border-t border-light-outline-variant">
+        <a href="../biit-job-fair-landing/BiitJobFairLanding.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-error-container hover:text-light-on-error-container font-label text-label-md transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Header -->
+      <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+        <div class="px-gutter-md sm:px-gutter-lg lg:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <!-- Mobile Sidebar Toggle -->
+            <button id="sidebar-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation sidebar" aria-expanded="false" aria-controls="mobile-sidebar" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary shrink-0">
+              <span id="sidebar-toggle-icon" class="material-symbols-outlined text-headline-sm" aria-hidden="true">menu</span>
+            </button>
+
+            <div class="min-w-0">
+              <span class="font-headline text-headline-sm text-light-primary truncate block" data-design-text-token="headline-sm">My Profile</span>
+            </div>
+          </div>
+
+          <!-- Header Actions: Notification + Student Profile Menu -->
+          <div class="flex items-center gap-gutter-sm sm:gap-gutter-md shrink-0">
+            <a href="#notifications" aria-label="View notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">notifications</span>
+              <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-light-secondary" aria-hidden="true"></span>
+            </a>
+
+            <div class="relative">
+              <button id="profile-menu-btn" type="button" aria-expanded="false" aria-controls="profile-dropdown" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded bg-light-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary transition-colors duration-state-change ease-state-change">
+                <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-label-md shrink-0">AK</span>
+                <span class="hidden sm:flex flex-col items-start text-left">
+                  <span class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Ayesha Khan</span>
+                  <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">BS Software Engineering</span>
+                </span>
+                <span class="material-symbols-outlined text-body-lg text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+              </button>
+
+              <div id="profile-dropdown" hidden class="absolute right-0 mt-2 w-48 rounded-md bg-light-surface border border-light-outline-variant shadow-md py-1 z-40">
+                <a href="#my-profile" class="block px-gutter-md py-2 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low">My Profile</a>
+                <a href="#settings" class="block px-gutter-md py-2 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low">Settings</a>
+                <div class="my-1 border-t border-light-outline-variant"></div>
+                <a href="../biit-job-fair-landing/BiitJobFairLanding.html" class="block px-gutter-md py-2 font-body text-body-sm text-light-error hover:bg-light-error-container">Logout</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Drawer Navigation -->
+        <div id="mobile-sidebar" hidden class="lg:hidden border-t border-light-outline-variant bg-light-surface px-gutter-md py-gutter-md">
+          <nav aria-label="Mobile student navigation" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-xs">
+            <a href="../student-dashboard/StudentDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">dashboard</span>
+              <span>Dashboard</span>
+            </a>
+            <a href="#my-profile" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">person</span>
+              <span>My Profile</span>
+            </a>
+            <a href="../student-dashboard/StudentDashboard.html#recommended-jobs" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">work</span>
+              <span>Browse Jobs</span>
+            </a>
+            <a href="../student-dashboard/StudentDashboard.html#recent-apps-heading" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">assignment</span>
+              <span>My Applications</span>
+            </a>
+            <a href="../student-dashboard/StudentDashboard.html#upcoming-interviews-heading" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">event</span>
+              <span>Interviews</span>
+            </a>
+            <a href="#notifications" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">notifications</span>
+              <span>Notifications</span>
+            </a>
+            <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">settings</span>
+              <span>Settings</span>
+            </a>
+            <a href="../biit-job-fair-landing/BiitJobFairLanding.html" class="sm:col-span-2 flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-error hover:bg-light-error-container font-label text-label-md border-t border-light-outline-variant mt-gutter-xs pt-gutter-sm">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">logout</span>
+              <span>Logout</span>
+            </a>
+          </nav>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main id="my-profile" class="flex-1 p-gutter-md sm:p-gutter-lg lg:p-gutter-xl max-w-5xl w-full mx-auto flex flex-col gap-gutter-lg">
+
+        <!-- Page Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-light-primary" data-design-text-token="headline-lg">Student Profile</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Keep your academic profile, skills, and resume up to date for BIIT Job Fair recruiters.</p>
+          </div>
+          <button id="edit-profile-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded bg-light-surface text-light-primary border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low hover:border-light-primary transition-colors duration-state-change ease-state-change shrink-0 self-start sm:self-auto">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">edit</span>
+            <span data-design-text-token="label-md">Edit Profile</span>
+          </button>
+        </div>
+
+        <!-- Profile Header Card -->
+        <section aria-label="Student profile overview" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg sm:p-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-md min-w-0">
+              <!-- Student Profile Photo with Upload Option -->
+              <div class="flex flex-col items-start sm:items-center gap-gutter-xs shrink-0">
+                <div class="w-20 h-20 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center font-display text-headline-md overflow-hidden border border-light-outline-variant">
+                  <span id="profile-photo-initials">AK</span>
+                  <img id="profile-photo-img" src alt="Ayesha Khan profile photo" class="w-full h-full object-cover" hidden>
+                </div>
+                <input id="profile-photo-input" type="file" accept="image/png,image/jpeg,image/webp" class="sr-only">
+                <label for="profile-photo-input" class="inline-flex items-center gap-1 font-label text-label-sm text-light-secondary hover:underline cursor-pointer">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">photo_camera</span>
+                  <span>Upload Photo</span>
+                </label>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <h2 id="header-full-name" class="font-headline text-headline-sm text-light-primary" data-design-text-token="headline-sm">Ayesha Khan</h2>
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">8th Semester</span>
+                </div>
+                <p id="header-email" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">ayesha.khan@biit.edu.pk</p>
+                <p id="header-university" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Barani Institute of Information Technology (BIIT)</p>
+              </div>
+            </div>
+
+            <!-- Profile Completion Percentage -->
+            <div class="flex flex-col gap-gutter-xs w-full md:w-72 shrink-0">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Profile Completion</span>
+                <span class="font-label text-label-md text-light-secondary tabular-nums" data-design-text-token="label-md">85%</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" aria-label="Profile completion 85 percent">
+                <div class="h-full w-[85%] rounded-full bg-light-secondary"></div>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Complete your experience details to reach 100%.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Save Feedback Banner -->
+        <div id="save-banner" hidden role="status" class="bg-light-secondary-container border border-light-secondary/30 text-light-on-secondary-container rounded-md px-gutter-md py-3 flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">check_circle</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Student profile changes saved to preview.</span>
+          </div>
+          <button id="dismiss-banner-btn" type="button" aria-label="Dismiss notification" class="text-light-on-secondary-container hover:opacity-80 p-1 rounded">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <form id="student-profile-form" action="#" method="post" onsubmit="return false;" class="flex flex-col gap-gutter-lg">
+
+          <!-- Card 1: Personal Information -->
+          <section aria-labelledby="personal-info-heading" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant/60">
+              <span class="w-9 h-9 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">badge</span>
+              </span>
+              <h2 id="personal-info-heading" class="font-headline text-headline-sm text-light-primary" data-design-text-token="headline-sm">Personal Information</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="full-name" class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Full Name</label>
+                <input id="full-name" name="full_name" type="text" value="Ayesha Khan" class="w-full px-gutter-md py-2.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-secondary focus:ring-1 focus:ring-light-secondary transition-colors duration-state-change ease-state-change">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="email-address" class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Email Address</label>
+                <input id="email-address" name="email_address" type="email" value="ayesha.khan@biit.edu.pk" class="w-full px-gutter-md py-2.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-secondary focus:ring-1 focus:ring-light-secondary transition-colors duration-state-change ease-state-change">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="phone-number" class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Phone Number</label>
+                <input id="phone-number" name="phone_number" type="tel" value="+92 312 555 0194" class="w-full px-gutter-md py-2.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md tabular-nums focus:border-light-secondary focus:ring-1 focus:ring-light-secondary transition-colors duration-state-change ease-state-change">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="university" class="font-label text-label-md text-light-primary" data-design-text-token="label-md">University</label>
+                <input id="university" name="university" type="text" value="Barani Institute of Information Technology (BIIT)" class="w-full px-gutter-md py-2.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-secondary focus:ring-1 focus:ring-light-secondary transition-colors duration-state-change ease-state-change">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="degree-program" class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Degree Program</label>
+                <select id="degree-program" name="degree_program" class="w-full px-gutter-md py-2.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-secondary focus:ring-1 focus:ring-light-secondary transition-colors duration-state-change ease-state-change">
+                  <option value="BS Software Engineering" selected>BS Software Engineering</option>
+                  <option value="BS Computer Science">BS Computer Science</option>
+                  <option value="BS Artificial Intelligence">BS Artificial Intelligence</option>
+                  <option value="BS Data Science">BS Data Science</option>
+                  <option value="BS Information Technology">BS Information Technology</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="current-semester" class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Current Semester</label>
+                <select id="current-semester" name="current_semester" class="w-full px-gutter-md py-2.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-secondary focus:ring-1 focus:ring-light-secondary transition-colors duration-state-change ease-state-change">
+                  <option value="5th Semester">5th Semester</option>
+                  <option value="6th Semester">6th Semester</option>
+                  <option value="7th Semester">7th Semester</option>
+                  <option value="8th Semester" selected>8th Semester</option>
+                  <option value="Graduated">Graduated</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="graduation-year" class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Graduation Year</label>
+                <input id="graduation-year" name="graduation_year" type="number" min="2020" max="2032" value="2027" class="w-full px-gutter-md py-2.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md tabular-nums focus:border-light-secondary focus:ring-1 focus:ring-light-secondary transition-colors duration-state-change ease-state-change">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="city" class="font-label text-label-md text-light-primary" data-design-text-token="label-md">City</label>
+                <input id="city" name="city" type="text" value="Rawalpindi" class="w-full px-gutter-md py-2.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-secondary focus:ring-1 focus:ring-light-secondary transition-colors duration-state-change ease-state-change">
+              </div>
+            </div>
+          </section>
+
+          <!-- Card 2: Professional Information -->
+          <section aria-labelledby="professional-info-heading" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant/60">
+              <span class="w-9 h-9 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">work_outline</span>
+              </span>
+              <h2 id="professional-info-heading" class="font-headline text-headline-sm text-light-primary" data-design-text-token="headline-sm">Professional Information</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="sm:col-span-2 flex flex-col gap-gutter-xs">
+                <label for="career-objective" class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Career Objective</label>
+                <textarea id="career-objective" name="career_objective" rows="3" class="w-full px-gutter-md py-2.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-secondary focus:ring-1 focus:ring-light-secondary transition-colors duration-state-change ease-state-change">Final-year BS Software Engineering student at BIIT seeking an entry-level Frontend or Full-Stack Developer role where I can build accessible, high-performance web applications with React, TypeScript, and modern APIs.</textarea>
+              </div>
+
+              <div class="sm:col-span-2 flex flex-col gap-gutter-xs">
+                <label for="skills" class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Skills</label>
+                <input id="skills" name="skills" type="text" value="React, TypeScript, Node.js, Tailwind CSS, Python, PostgreSQL" class="w-full px-gutter-md py-2.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-secondary focus:ring-1 focus:ring-light-secondary transition-colors duration-state-change ease-state-change">
+                <div class="flex flex-wrap gap-gutter-xs pt-1" aria-label="Skill tags">
+                  <span class="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">React</span>
+                  <span class="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">TypeScript</span>
+                  <span class="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Node.js</span>
+                  <span class="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Tailwind CSS</span>
+                  <span class="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Python</span>
+                  <span class="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">PostgreSQL</span>
+                </div>
+              </div>
+
+              <div class="sm:col-span-2 flex flex-col gap-gutter-xs">
+                <label for="experience" class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Experience (Optional)</label>
+                <textarea id="experience" name="experience" rows="3" placeholder="Add internships, freelance projects, or campus leadership experience..." class="w-full px-gutter-md py-2.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-secondary focus:ring-1 focus:ring-light-secondary transition-colors duration-state-change ease-state-change">Frontend Developer Intern — TechValley Islamabad (June 2026 – August 2026): Built responsive dashboard modules in React and collaborated with backend engineers on REST API integration.</textarea>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="linkedin-profile" class="font-label text-label-md text-light-primary" data-design-text-token="label-md">LinkedIn Profile</label>
+                <input id="linkedin-profile" name="linkedin_profile" type="url" value="https://www.linkedin.com/in/ayesha-khan-biit" class="w-full px-gutter-md py-2.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-secondary focus:ring-1 focus:ring-light-secondary transition-colors duration-state-change ease-state-change">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="github-profile" class="font-label text-label-md text-light-primary" data-design-text-token="label-md">GitHub Profile</label>
+                <input id="github-profile" name="github_profile" type="url" value="https://github.com/ayeshakhan-dev" class="w-full px-gutter-md py-2.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-secondary focus:ring-1 focus:ring-light-secondary transition-colors duration-state-change ease-state-change">
+              </div>
+            </div>
+          </section>
+
+          <!-- Card 3: Documents -->
+          <section aria-labelledby="documents-heading" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant/60">
+              <span class="w-9 h-9 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">description</span>
+              </span>
+              <h2 id="documents-heading" class="font-headline text-headline-sm text-light-primary" data-design-text-token="headline-sm">Documents</h2>
+            </div>
+
+            <!-- Uploaded CV Row -->
+            <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <span class="w-11 h-11 rounded bg-light-primary/10 text-light-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">picture_as_pdf</span>
+                </span>
+                <div class="flex flex-col min-w-0">
+                  <span id="cv-filename" class="font-label text-label-md text-light-primary truncate" data-design-text-token="label-md">Ayesha_Khan_CV_2026.pdf</span>
+                  <span id="cv-meta" class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">420 KB · Uploaded Dec 08, 2026</span>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+                <button id="view-cv-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-light-surface text-light-primary border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container hover:border-light-primary transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">visibility</span>
+                  <span>View Uploaded CV</span>
+                </button>
+                <input id="replace-cv-input" type="file" accept="application/pdf" class="sr-only">
+                <label for="replace-cv-input" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm hover:opacity-90 cursor-pointer transition-opacity duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">swap_horiz</span>
+                  <span>Replace CV</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Inline CV Preview Panel (Hidden by default) -->
+            <div id="cv-preview-panel" hidden class="p-gutter-md rounded bg-light-surface-container-low border border-light-secondary/30 flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-md text-light-primary">CV Quick Preview — Ayesha Khan</span>
+                <button id="close-cv-preview-btn" type="button" aria-label="Close CV preview" class="text-light-on-surface-variant hover:text-light-primary p-1 rounded">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">close</span>
+                </button>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant">BS Software Engineering (8th Semester) · BIIT · GPA 3.72/4.00 · Skills: React, TypeScript, Node.js, Tailwind CSS, Python, PostgreSQL.</p>
+            </div>
+
+            <!-- Upload New CV / Resume -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Upload CV / Resume (PDF)</span>
+              <label for="upload-cv-input" class="border border-dashed border-light-outline-variant rounded-md p-gutter-lg bg-light-surface-container-low hover:border-light-secondary hover:bg-light-surface-container transition-colors duration-state-change ease-state-change flex flex-col items-center justify-center text-center gap-gutter-xs cursor-pointer">
+                <span class="w-10 h-10 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">upload_file</span>
+                </span>
+                <span class="font-label text-label-md text-light-primary">Click to upload CV / Resume (PDF)</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">PDF format only · Maximum file size 5 MB</span>
+                <input id="upload-cv-input" type="file" accept="application/pdf" class="sr-only">
+              </label>
+            </div>
+          </section>
+
+          <!-- Primary Form Actions -->
+          <div class="flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-gutter-sm">
+            <a href="../student-dashboard/StudentDashboard.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-lg py-2.5 rounded bg-light-surface text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low hover:border-light-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Cancel</span>
+            </a>
+
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">save</span>
+              <span data-design-text-token="label-lg">Save Changes</span>
+            </button>
+          </div>
+
+        </form>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggleBtn = document.getElementById('sidebar-toggle-btn');
+      var mobileSidebar = document.getElementById('mobile-sidebar');
+      var toggleIcon = document.getElementById('sidebar-toggle-icon');
+
+      if (toggleBtn && mobileSidebar && toggleIcon) {
+        toggleBtn.addEventListener('click', function () {
+          var isHidden = mobileSidebar.hasAttribute('hidden');
+          if (isHidden) {
+            mobileSidebar.removeAttribute('hidden');
+            toggleBtn.setAttribute('aria-expanded', 'true');
+            toggleIcon.textContent = 'close';
+          } else {
+            mobileSidebar.setAttribute('hidden', '');
+            toggleBtn.setAttribute('aria-expanded', 'false');
+            toggleIcon.textContent = 'menu';
+          }
+        });
+      }
+
+      var profileBtn = document.getElementById('profile-menu-btn');
+      var profileDropdown = document.getElementById('profile-dropdown');
+      if (profileBtn && profileDropdown) {
+        profileBtn.addEventListener('click', function () {
+          var isHidden = profileDropdown.hasAttribute('hidden');
+          if (isHidden) {
+            profileDropdown.removeAttribute('hidden');
+            profileBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            profileDropdown.setAttribute('hidden', '');
+            profileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var editProfileBtn = document.getElementById('edit-profile-btn');
+      var fullNameInput = document.getElementById('full-name');
+      if (editProfileBtn && fullNameInput) {
+        editProfileBtn.addEventListener('click', function () {
+          fullNameInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          fullNameInput.focus();
+        });
+      }
+
+      var photoInput = document.getElementById('profile-photo-input');
+      var photoImg = document.getElementById('profile-photo-img');
+      var photoInitials = document.getElementById('profile-photo-initials');
+      if (photoInput && photoImg && photoInitials) {
+        photoInput.addEventListener('change', function (e) {
+          var file = e.target.files && e.target.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            photoImg.src = ev.target.result;
+            photoImg.removeAttribute('hidden');
+            photoInitials.setAttribute('hidden', '');
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      var viewCvBtn = document.getElementById('view-cv-btn');
+      var cvPreviewPanel = document.getElementById('cv-preview-panel');
+      var closeCvPreviewBtn = document.getElementById('close-cv-preview-btn');
+      if (viewCvBtn && cvPreviewPanel) {
+        viewCvBtn.addEventListener('click', function () {
+          if (cvPreviewPanel.hasAttribute('hidden')) {
+            cvPreviewPanel.removeAttribute('hidden');
+          } else {
+            cvPreviewPanel.setAttribute('hidden', '');
+          }
+        });
+      }
+      if (closeCvPreviewBtn && cvPreviewPanel) {
+        closeCvPreviewBtn.addEventListener('click', function () {
+          cvPreviewPanel.setAttribute('hidden', '');
+        });
+      }
+
+      function handleCvUpload(input) {
+        if (!input) return;
+        input.addEventListener('change', function (e) {
+          var file = e.target.files && e.target.files[0];
+          if (!file) return;
+          document.getElementById('cv-filename').textContent = file.name;
+          var sizeKb = Math.max(1, Math.round(file.size / 1024));
+          document.getElementById('cv-meta').textContent = sizeKb + ' KB · Just now';
+        });
+      }
+      handleCvUpload(document.getElementById('replace-cv-input'));
+      handleCvUpload(document.getElementById('upload-cv-input'));
+
+      var form = document.getElementById('student-profile-form');
+      var saveBanner = document.getElementById('save-banner');
+      var dismissBannerBtn = document.getElementById('dismiss-banner-btn');
+      if (form && saveBanner) {
+        form.addEventListener('submit', function () {
+          document.getElementById('header-full-name').textContent = document.getElementById('full-name').value.trim() || 'Ayesha Khan';
+          document.getElementById('header-email').textContent = document.getElementById('email-address').value.trim() || 'ayesha.khan@biit.edu.pk';
+          document.getElementById('header-university').textContent = document.getElementById('university').value.trim() || 'Barani Institute of Information Technology (BIIT)';
+          saveBanner.removeAttribute('hidden');
+          saveBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      }
+      if (dismissBannerBtn && saveBanner) {
+        dismissBannerBtn.addEventListener('click', function () {
+          saveBanner.setAttribute('hidden', '');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

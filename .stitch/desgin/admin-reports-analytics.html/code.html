@@ -1,0 +1,850 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports &amp; Analytics — BIIT Job Fair</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#001539',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#102A56',
+        'light-on-primary-container': '#D8E2FF',
+        'light-secondary': '#0051D5',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DBE1FF',
+        'light-on-secondary-container': '#00174B',
+        'light-tertiary': '#291000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#482000',
+        'light-on-tertiary-container': '#FFDCC6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#191C1E',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#D8DADC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F9FB',
+        'light-surface-container': '#EFF1F3',
+        'light-surface-container-high': '#E6E8EA',
+        'light-surface-container-highest': '#E0E3E5',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E1E2EC',
+        'light-on-surface-variant': '#44474F',
+        'light-outline': '#747780',
+        'light-outline-variant': '#C4C6D0',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EFF1F3',
+        'light-inverse-primary': '#B0C6FC',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B0C6FC',
+        'dark-on-primary': '#162F5B',
+        'dark-primary-container': '#102A56',
+        'dark-on-primary-container': '#D8E2FF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#002A78',
+        'dark-secondary-container': '#0053DB',
+        'dark-on-secondary-container': '#DBE1FF',
+        'dark-tertiary': '#FDB789',
+        'dark-on-tertiary': '#4F2503',
+        'dark-tertiary-container': '#482000',
+        'dark-on-tertiary-container': '#FFDCC6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101415',
+        'dark-on-background': '#E0E3E5',
+        'dark-surface': '#101415',
+        'dark-surface-dim': '#101415',
+        'dark-surface-bright': '#363A3B',
+        'dark-surface-container-lowest': '#0B0F10',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#272A2C',
+        'dark-surface-container-highest': '#323537',
+        'dark-on-surface': '#E0E3E5',
+        'dark-surface-variant': '#44474F',
+        'dark-on-surface-variant': '#C4C6D0',
+        'dark-outline': '#8E909A',
+        'dark-outline-variant': '#44474F',
+        'dark-inverse-surface': '#E0E3E5',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#485E8D',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-surface-container-low" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Desktop Sidebar -->
+    <aside aria-label="Admin navigation" class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 min-h-[1024px] bg-light-surface border-r border-light-outline-variant justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg p-gutter-md">
+        <!-- Brand -->
+        <a href="../screens/biit-job-fair-landing/BiitJobFairLanding.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary">
+          <span class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">school</span>
+          </span>
+          <span class="font-headline text-headline-sm text-light-primary tracking-tight" data-design-text-token="headline-sm">BIIT JOB FAIR</span>
+        </a>
+
+        <!-- Nav Links -->
+        <nav class="flex flex-col gap-gutter-xs">
+          <a href="admin-dashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-md">Dashboard</span>
+          </a>
+          <a href="admin-manage-students.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">school</span>
+            <span data-design-text-token="label-md">Manage Students</span>
+          </a>
+          <a href="admin-manage-companies.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">apartment</span>
+            <span data-design-text-token="label-md">Manage Companies</span>
+          </a>
+          <a href="admin-manage-jobs.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">work</span>
+            <span data-design-text-token="label-md">Manage Jobs</span>
+          </a>
+          <a href="admin-manage-applications.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">assignment</span>
+            <span data-design-text-token="label-md">Applications</span>
+          </a>
+          <a href="admin-manage-interviews.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">event</span>
+            <span data-design-text-token="label-md">Interviews</span>
+          </a>
+          <a href="#reports-analytics" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-md">Reports</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-md">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Logout -->
+      <div class="p-gutter-md border-t border-light-outline-variant">
+        <a href="../screens/biit-job-fair-landing/BiitJobFairLanding.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-error-container hover:text-light-on-error-container font-label text-label-md transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Navbar -->
+      <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+        <div class="px-gutter-md sm:px-gutter-lg lg:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <!-- Mobile Sidebar Toggle -->
+            <button id="sidebar-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation sidebar" aria-expanded="false" aria-controls="mobile-sidebar" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary shrink-0">
+              <span id="sidebar-toggle-icon" class="material-symbols-outlined text-headline-sm" aria-hidden="true">menu</span>
+            </button>
+
+            <div class="min-w-0">
+              <span class="font-headline text-headline-sm text-light-primary truncate block" data-design-text-token="headline-sm">Reports &amp; Analytics</span>
+            </div>
+          </div>
+
+          <!-- Header Actions: Notification + Admin Profile Menu -->
+          <div class="flex items-center gap-gutter-sm sm:gap-gutter-md shrink-0">
+            <button type="button" aria-label="View system notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">notifications</span>
+              <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-light-secondary" aria-hidden="true"></span>
+            </button>
+
+            <div class="relative">
+              <button id="profile-menu-btn" type="button" aria-expanded="false" aria-controls="profile-dropdown" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded bg-light-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary transition-colors duration-state-change ease-state-change">
+                <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-label-md shrink-0">AD</span>
+                <span class="hidden sm:flex flex-col items-start text-left">
+                  <span class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Dr. Tariq Mehmood</span>
+                  <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Portal Administrator</span>
+                </span>
+                <span class="material-symbols-outlined text-body-lg text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+              </button>
+
+              <div id="profile-dropdown" hidden class="absolute right-0 mt-2 w-48 rounded-md bg-light-surface border border-light-outline-variant shadow-md py-1 z-40">
+                <a href="admin-dashboard.html" class="block px-gutter-md py-2 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low">Admin Dashboard</a>
+                <a href="#settings" class="block px-gutter-md py-2 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low">Settings</a>
+                <div class="my-1 border-t border-light-outline-variant"></div>
+                <a href="../screens/biit-job-fair-landing/BiitJobFairLanding.html" class="block px-gutter-md py-2 font-body text-body-sm text-light-error hover:bg-light-error-container">Logout</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Drawer Navigation -->
+        <div id="mobile-sidebar" hidden class="lg:hidden border-t border-light-outline-variant bg-light-surface px-gutter-md py-gutter-md">
+          <nav aria-label="Mobile admin navigation" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-xs">
+            <a href="admin-dashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">dashboard</span>
+              <span>Dashboard</span>
+            </a>
+            <a href="admin-manage-students.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">school</span>
+              <span>Manage Students</span>
+            </a>
+            <a href="admin-manage-companies.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">apartment</span>
+              <span>Manage Companies</span>
+            </a>
+            <a href="admin-manage-jobs.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">work</span>
+              <span>Manage Jobs</span>
+            </a>
+            <a href="admin-manage-applications.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">assignment</span>
+              <span>Applications</span>
+            </a>
+            <a href="admin-manage-interviews.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">event</span>
+              <span>Interviews</span>
+            </a>
+            <a href="#reports-analytics" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">bar_chart</span>
+              <span>Reports</span>
+            </a>
+            <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">settings</span>
+              <span>Settings</span>
+            </a>
+            <a href="../screens/biit-job-fair-landing/BiitJobFairLanding.html" class="sm:col-span-2 flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-error hover:bg-light-error-container font-label text-label-md border-t border-light-outline-variant mt-gutter-xs pt-gutter-sm">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">logout</span>
+              <span>Logout</span>
+            </a>
+          </nav>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main id="reports-analytics" class="flex-1 p-gutter-md sm:p-gutter-lg max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+
+        <!-- Page Heading + Export Reports Actions -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-light-primary" data-design-text-token="headline-lg">Reports &amp; Analytics</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Monitor registration velocity, application outcomes, employer participation, and campus placement performance.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+            <button type="button" data-export-btn="PDF" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded bg-light-surface border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-low transition-colors">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">picture_as_pdf</span>
+              <span>Download PDF</span>
+            </button>
+            <button type="button" data-export-btn="CSV" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded bg-light-surface border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-low transition-colors">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">table_view</span>
+              <span>Download CSV</span>
+            </button>
+            <button type="button" data-export-btn="Summary Report" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">download</span>
+              <span data-design-text-token="label-md">Export Reports</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Export Status Notice (Hidden until triggered) -->
+        <div id="export-notice" hidden role="status" class="px-gutter-md py-3 rounded-md bg-light-secondary-container text-light-on-secondary-container border border-light-secondary/30 flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">check_circle</span>
+            <span id="export-notice-text" class="font-body text-body-sm">Report export prepared.</span>
+          </div>
+          <button id="export-notice-close" type="button" aria-label="Dismiss notice" class="p-1 rounded hover:bg-light-surface/40">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Date Range, Department & Company Filters -->
+        <section aria-label="Report filters" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md sm:p-gutter-lg flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-sm flex-1">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-on-surface-variant">From Date</span>
+              <input id="date-from" type="date" value="2026-07-01" class="px-gutter-sm py-2 rounded border border-light-outline-variant font-body text-body-sm bg-light-surface">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-on-surface-variant">To Date</span>
+              <input id="date-to" type="date" value="2026-12-13" class="px-gutter-sm py-2 rounded border border-light-outline-variant font-body text-body-sm bg-light-surface">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Department</span>
+              <select id="dept-filter" class="px-gutter-sm py-2 rounded border border-light-outline-variant font-body text-body-sm bg-light-surface">
+                <option value="all">All Departments</option>
+                <option value="BS Software Engineering">BS Software Engineering</option>
+                <option value="BS Computer Science">BS Computer Science</option>
+                <option value="BS Artificial Intelligence">BS Artificial Intelligence</option>
+                <option value="BS Data Science">BS Data Science</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Company</span>
+              <select id="company-filter" class="px-gutter-sm py-2 rounded border border-light-outline-variant font-body text-body-sm bg-light-surface">
+                <option value="all">All Companies</option>
+                <option value="Systems Limited">Systems Limited</option>
+                <option value="Netsol Technologies">Netsol Technologies</option>
+                <option value="Arbisoft">Arbisoft</option>
+                <option value="10Pearls Pakistan">10Pearls Pakistan</option>
+              </select>
+            </label>
+          </div>
+
+          <button id="apply-filters-btn" type="button" class="px-gutter-lg py-2 rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm hover:opacity-90 shrink-0 self-start lg:self-auto">Apply Filters</button>
+        </section>
+
+        <!-- 6 Dashboard Statistics Cards -->
+        <section aria-label="Portal analytics summary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+          <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Total Students</span>
+              <span class="w-10 h-10 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">school</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-display text-headline-lg-mobile md:text-headline-lg text-light-primary tabular-nums" data-design-text-token="headline-lg">1,248</span>
+              <span class="font-body text-body-sm text-light-secondary tabular-nums" data-design-text-token="body-sm">+18.4% YoY</span>
+            </div>
+          </div>
+
+          <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Registered Companies</span>
+              <span class="w-10 h-10 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">apartment</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-display text-headline-lg-mobile md:text-headline-lg text-light-primary tabular-nums" data-design-text-token="headline-lg">148</span>
+              <span class="font-body text-body-sm text-light-secondary tabular-nums" data-design-text-token="body-sm">118 verified</span>
+            </div>
+          </div>
+
+          <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Published Jobs</span>
+              <span class="w-10 h-10 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">work</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-display text-headline-lg-mobile md:text-headline-lg text-light-primary tabular-nums" data-design-text-token="headline-lg">312</span>
+              <span class="font-body text-body-sm text-light-secondary tabular-nums" data-design-text-token="body-sm">246 active</span>
+            </div>
+          </div>
+
+          <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Total Applications</span>
+              <span class="w-10 h-10 rounded bg-light-surface-container text-light-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">assignment</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-display text-headline-lg-mobile md:text-headline-lg text-light-primary tabular-nums" data-design-text-token="headline-lg">3,842</span>
+              <span class="font-body text-body-sm text-light-secondary tabular-nums" data-design-text-token="body-sm">12.3 / job avg</span>
+            </div>
+          </div>
+
+          <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Scheduled Interviews</span>
+              <span class="w-10 h-10 rounded bg-light-surface-container text-light-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">event</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-display text-headline-lg-mobile md:text-headline-lg text-light-primary tabular-nums" data-design-text-token="headline-lg">642</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">419 completed</span>
+            </div>
+          </div>
+
+          <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Successful Placements</span>
+              <span class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">workspace_premium</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-display text-headline-lg-mobile md:text-headline-lg text-light-primary tabular-nums" data-design-text-token="headline-lg">289</span>
+              <span class="font-body text-body-sm text-light-secondary tabular-nums" data-design-text-token="body-sm">45.0% offer rate</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Charts Row 1: Student Registration Trends (Line Chart) + Applications by Status (Pie Chart) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+          <!-- Line Chart: Student Registration Trends -->
+          <section aria-labelledby="reg-trends-heading" class="lg:col-span-7 bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 id="reg-trends-heading" class="font-headline text-headline-sm text-light-primary" data-design-text-token="headline-sm">Student Registration Trends</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Monthly verified student signups (Jul – Dec 2026)</p>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-primary">
+                  <span class="w-2.5 h-2.5 rounded-full bg-light-secondary" aria-hidden="true"></span>
+                  <span>New Students</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="w-full">
+              <svg viewBox="0 0 560 190" class="w-full h-48 overflow-visible" role="img" aria-label="Line chart of student registrations from July to December 2026">
+                <line x1="40" y1="20" x2="540" y2="20" stroke="#E6E8EA" stroke-width="1"></line>
+                <line x1="40" y1="65" x2="540" y2="65" stroke="#E6E8EA" stroke-width="1"></line>
+                <line x1="40" y1="110" x2="540" y2="110" stroke="#E6E8EA" stroke-width="1"></line>
+                <line x1="40" y1="155" x2="540" y2="155" stroke="#C4C6D0" stroke-width="1"></line>
+
+                <text x="8" y="24" fill="#44474F" font-size="11" font-family="Red Hat Mono, monospace">300</text>
+                <text x="8" y="69" fill="#44474F" font-size="11" font-family="Red Hat Mono, monospace">200</text>
+                <text x="8" y="114" fill="#44474F" font-size="11" font-family="Red Hat Mono, monospace">100</text>
+                <text x="20" y="159" fill="#44474F" font-size="11" font-family="Red Hat Mono, monospace">0</text>
+
+                <polyline fill="none" stroke="#0051D5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="70,124 160,104 250,82 340,68 430,48 520,28"></polyline>
+
+                <circle cx="70" cy="124" r="4.5" fill="#001539"></circle>
+                <circle cx="160" cy="104" r="4.5" fill="#001539"></circle>
+                <circle cx="250" cy="82" r="4.5" fill="#001539"></circle>
+                <circle cx="340" cy="68" r="4.5" fill="#001539"></circle>
+                <circle cx="430" cy="48" r="4.5" fill="#001539"></circle>
+                <circle cx="520" cy="28" r="5.5" fill="#0051D5"></circle>
+
+                <text x="58" y="176" fill="#44474F" font-size="11" font-family="Radio Canada Big, sans-serif">Jul</text>
+                <text x="148" y="176" fill="#44474F" font-size="11" font-family="Radio Canada Big, sans-serif">Aug</text>
+                <text x="238" y="176" fill="#44474F" font-size="11" font-family="Radio Canada Big, sans-serif">Sep</text>
+                <text x="328" y="176" fill="#44474F" font-size="11" font-family="Radio Canada Big, sans-serif">Oct</text>
+                <text x="418" y="176" fill="#44474F" font-size="11" font-family="Radio Canada Big, sans-serif">Nov</text>
+                <text x="508" y="176" fill="#001539" font-weight="600" font-size="11" font-family="Radio Canada Big, sans-serif">Dec</text>
+              </svg>
+            </div>
+          </section>
+
+          <!-- Pie Chart: Applications by Status -->
+          <section aria-labelledby="app-status-heading" class="lg:col-span-5 bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div>
+              <h2 id="app-status-heading" class="font-headline text-headline-sm text-light-primary" data-design-text-token="headline-sm">Applications by Status</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Distribution across 3,842 total applications</p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center gap-gutter-lg">
+              <!-- Donut / Pie Chart SVG -->
+              <svg viewBox="0 0 140 140" class="w-36 h-36 shrink-0" role="img" aria-label="Pie chart showing 49.3% accepted, 29.3% pending, and 21.4% rejected applications">
+                <circle cx="70" cy="70" r="52" fill="none" stroke="#E0E3E5" stroke-width="22"></circle>
+                <circle cx="70" cy="70" r="52" fill="none" stroke="#0051D5" stroke-width="22" stroke-dasharray="161 327" stroke-dashoffset="0" transform="rotate(-90 70 70)"></circle>
+                <circle cx="70" cy="70" r="52" fill="none" stroke="#001539" stroke-width="22" stroke-dasharray="96 327" stroke-dashoffset="-161" transform="rotate(-90 70 70)"></circle>
+                <circle cx="70" cy="70" r="52" fill="none" stroke="#BA1A1A" stroke-width="22" stroke-dasharray="70 327" stroke-dashoffset="-257" transform="rotate(-90 70 70)"></circle>
+                <text x="70" y="68" text-anchor="middle" fill="#001539" font-size="16" font-weight="700" font-family="Wix Madefor Display, sans-serif">3,842</text>
+                <text x="70" y="84" text-anchor="middle" fill="#44474F" font-size="10" font-family="Radio Canada Big, sans-serif">Total</text>
+              </svg>
+
+              <!-- Clear Chart Legend -->
+              <dl class="flex-1 w-full flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <dt class="flex items-center gap-gutter-xs font-label text-label-sm text-light-primary">
+                    <span class="w-3 h-3 rounded-sm bg-light-secondary shrink-0" aria-hidden="true"></span>
+                    <span>Accepted</span>
+                  </dt>
+                  <dd class="font-mono text-label-sm text-light-on-surface tabular-nums">1,896 (49.3%)</dd>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <dt class="flex items-center gap-gutter-xs font-label text-label-sm text-light-primary">
+                    <span class="w-3 h-3 rounded-sm bg-light-primary shrink-0" aria-hidden="true"></span>
+                    <span>Pending</span>
+                  </dt>
+                  <dd class="font-mono text-label-sm text-light-on-surface tabular-nums">1,124 (29.3%)</dd>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <dt class="flex items-center gap-gutter-xs font-label text-label-sm text-light-primary">
+                    <span class="w-3 h-3 rounded-sm bg-light-error shrink-0" aria-hidden="true"></span>
+                    <span>Rejected</span>
+                  </dt>
+                  <dd class="font-mono text-label-sm text-light-on-surface tabular-nums">822 (21.4%)</dd>
+                </div>
+              </dl>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Charts Row 2: Jobs by Category (Bar Chart) + Applications by Department -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+
+          <!-- Bar Chart: Jobs by Category -->
+          <section aria-labelledby="jobs-category-heading" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div>
+              <h2 id="jobs-category-heading" class="font-headline text-headline-sm text-light-primary" data-design-text-token="headline-sm">Jobs by Category</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Published openings grouped by technical discipline</p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between font-label text-label-sm">
+                  <span class="text-light-primary">Software Engineering</span>
+                  <span class="font-mono text-light-on-surface-variant tabular-nums">138 jobs</span>
+                </div>
+                <div class="h-3 rounded-full bg-light-surface-container overflow-hidden">
+                  <div class="h-full rounded-full bg-light-primary w-[88%]"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between font-label text-label-sm">
+                  <span class="text-light-primary">AI &amp; Data Science</span>
+                  <span class="font-mono text-light-on-surface-variant tabular-nums">74 jobs</span>
+                </div>
+                <div class="h-3 rounded-full bg-light-surface-container overflow-hidden">
+                  <div class="h-full rounded-full bg-light-secondary w-[58%]"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between font-label text-label-sm">
+                  <span class="text-light-primary">Cloud &amp; DevOps</span>
+                  <span class="font-mono text-light-on-surface-variant tabular-nums">52 jobs</span>
+                </div>
+                <div class="h-3 rounded-full bg-light-surface-container overflow-hidden">
+                  <div class="h-full rounded-full bg-light-secondary w-[42%]"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between font-label text-label-sm">
+                  <span class="text-light-primary">Quality Assurance</span>
+                  <span class="font-mono text-light-on-surface-variant tabular-nums">48 jobs</span>
+                </div>
+                <div class="h-3 rounded-full bg-light-surface-container overflow-hidden">
+                  <div class="h-full rounded-full bg-light-primary-container w-[36%]"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Applications by Department -->
+          <section aria-labelledby="dept-apps-heading" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div>
+              <h2 id="dept-apps-heading" class="font-headline text-headline-sm text-light-primary" data-design-text-token="headline-sm">Applications by Department</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Student application volume across BIIT degree programs</p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between font-label text-label-sm">
+                  <span class="text-light-primary">BS Software Engineering</span>
+                  <span class="font-mono text-light-on-surface-variant tabular-nums">1,520 (39.6%)</span>
+                </div>
+                <div class="h-3 rounded-full bg-light-surface-container overflow-hidden">
+                  <div class="h-full rounded-full bg-light-primary w-[84%]"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between font-label text-label-sm">
+                  <span class="text-light-primary">BS Computer Science</span>
+                  <span class="font-mono text-light-on-surface-variant tabular-nums">1,148 (29.9%)</span>
+                </div>
+                <div class="h-3 rounded-full bg-light-surface-container overflow-hidden">
+                  <div class="h-full rounded-full bg-light-secondary w-[64%]"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between font-label text-label-sm">
+                  <span class="text-light-primary">BS Artificial Intelligence</span>
+                  <span class="font-mono text-light-on-surface-variant tabular-nums">694 (18.1%)</span>
+                </div>
+                <div class="h-3 rounded-full bg-light-surface-container overflow-hidden">
+                  <div class="h-full rounded-full bg-light-secondary w-[40%]"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between font-label text-label-sm">
+                  <span class="text-light-primary">BS Data Science</span>
+                  <span class="font-mono text-light-on-surface-variant tabular-nums">480 (12.4%)</span>
+                </div>
+                <div class="h-3 rounded-full bg-light-surface-container overflow-hidden">
+                  <div class="h-full rounded-full bg-light-primary-container w-[28%]"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Bottom Analytics: Top Participating Companies + Interview Statistics + Monthly Job Fair Activity -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Top Participating Companies -->
+          <section aria-labelledby="top-companies-heading" class="lg:col-span-6 bg-light-surface border border-light-outline-variant rounded-md overflow-hidden">
+            <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between">
+              <h2 id="top-companies-heading" class="font-headline text-headline-sm text-light-primary" data-design-text-token="headline-sm">Top Participating Companies</h2>
+              <span class="font-label text-label-sm text-light-secondary">By Placements</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                    <th scope="col" class="px-gutter-md py-2.5 font-label text-label-sm text-light-on-surface-variant uppercase">Company</th>
+                    <th scope="col" class="px-gutter-md py-2.5 font-label text-label-sm text-light-on-surface-variant uppercase text-right">Jobs</th>
+                    <th scope="col" class="px-gutter-md py-2.5 font-label text-label-sm text-light-on-surface-variant uppercase text-right">Apps</th>
+                    <th scope="col" class="px-gutter-md py-2.5 font-label text-label-sm text-light-on-surface-variant uppercase text-right">Placed</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant/60">
+                  <tr>
+                    <td class="px-gutter-md py-3 font-label text-label-md text-light-primary">Systems Limited</td>
+                    <td class="px-gutter-md py-3 font-mono text-body-sm text-light-on-surface-variant tabular-nums text-right">24</td>
+                    <td class="px-gutter-md py-3 font-mono text-body-sm text-light-on-surface-variant tabular-nums text-right">412</td>
+                    <td class="px-gutter-md py-3 font-mono text-label-md text-light-secondary tabular-nums text-right">42</td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-md py-3 font-label text-label-md text-light-primary">Arbisoft</td>
+                    <td class="px-gutter-md py-3 font-mono text-body-sm text-light-on-surface-variant tabular-nums text-right">18</td>
+                    <td class="px-gutter-md py-3 font-mono text-body-sm text-light-on-surface-variant tabular-nums text-right">346</td>
+                    <td class="px-gutter-md py-3 font-mono text-label-md text-light-secondary tabular-nums text-right">31</td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-md py-3 font-label text-label-md text-light-primary">Netsol Technologies</td>
+                    <td class="px-gutter-md py-3 font-mono text-body-sm text-light-on-surface-variant tabular-nums text-right">15</td>
+                    <td class="px-gutter-md py-3 font-mono text-body-sm text-light-on-surface-variant tabular-nums text-right">289</td>
+                    <td class="px-gutter-md py-3 font-mono text-label-md text-light-secondary tabular-nums text-right">27</td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-md py-3 font-label text-label-md text-light-primary">10Pearls Pakistan</td>
+                    <td class="px-gutter-md py-3 font-mono text-body-sm text-light-on-surface-variant tabular-nums text-right">14</td>
+                    <td class="px-gutter-md py-3 font-mono text-body-sm text-light-on-surface-variant tabular-nums text-right">254</td>
+                    <td class="px-gutter-md py-3 font-mono text-label-md text-light-secondary tabular-nums text-right">23</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Interview Statistics & Monthly Job Fair Activity -->
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+
+            <!-- Interview Statistics -->
+            <section aria-labelledby="interview-stats-heading" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <h2 id="interview-stats-heading" class="font-headline text-headline-sm text-light-primary" data-design-text-token="headline-sm">Interview Statistics</h2>
+                <span class="font-mono text-label-sm text-light-secondary tabular-nums">642 Total</span>
+              </div>
+              <dl class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+                <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant">
+                  <dt class="font-label text-label-sm text-light-on-surface-variant">Completed</dt>
+                  <dd class="font-display text-headline-sm text-light-primary tabular-nums pt-0.5">419</dd>
+                </div>
+                <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant">
+                  <dt class="font-label text-label-sm text-light-on-surface-variant">Upcoming</dt>
+                  <dd class="font-display text-headline-sm text-light-secondary tabular-nums pt-0.5">184</dd>
+                </div>
+                <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant">
+                  <dt class="font-label text-label-sm text-light-on-surface-variant">Cancelled</dt>
+                  <dd class="font-display text-headline-sm text-light-error tabular-nums pt-0.5">39</dd>
+                </div>
+                <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant">
+                  <dt class="font-label text-label-sm text-light-on-surface-variant">Offer Rate</dt>
+                  <dd class="font-display text-headline-sm text-light-primary tabular-nums pt-0.5">45.0%</dd>
+                </div>
+              </dl>
+            </section>
+
+            <!-- Monthly Job Fair Activity -->
+            <section aria-labelledby="monthly-activity-heading" class="bg-light-surface border border-light-outline-variant rounded-md overflow-hidden">
+              <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between">
+                <h2 id="monthly-activity-heading" class="font-headline text-headline-sm text-light-primary" data-design-text-token="headline-sm">Monthly Job Fair Activity</h2>
+                <span class="font-label text-label-sm text-light-on-surface-variant">Q4 2026</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                      <th scope="col" class="px-gutter-md py-2.5 font-label text-label-sm text-light-on-surface-variant uppercase">Month</th>
+                      <th scope="col" class="px-gutter-md py-2.5 font-label text-label-sm text-light-on-surface-variant uppercase text-right">Students</th>
+                      <th scope="col" class="px-gutter-md py-2.5 font-label text-label-sm text-light-on-surface-variant uppercase text-right">Jobs</th>
+                      <th scope="col" class="px-gutter-md py-2.5 font-label text-label-sm text-light-on-surface-variant uppercase text-right">Apps</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-light-outline-variant/60">
+                    <tr>
+                      <td class="px-gutter-md py-2.5 font-label text-label-md text-light-primary">Dec 2026</td>
+                      <td class="px-gutter-md py-2.5 font-mono text-body-sm text-light-on-surface-variant tabular-nums text-right">+284</td>
+                      <td class="px-gutter-md py-2.5 font-mono text-body-sm text-light-on-surface-variant tabular-nums text-right">+68</td>
+                      <td class="px-gutter-md py-2.5 font-mono text-label-md text-light-secondary tabular-nums text-right">+1,140</td>
+                    </tr>
+                    <tr>
+                      <td class="px-gutter-md py-2.5 font-label text-label-md text-light-primary">Nov 2026</td>
+                      <td class="px-gutter-md py-2.5 font-mono text-body-sm text-light-on-surface-variant tabular-nums text-right">+246</td>
+                      <td class="px-gutter-md py-2.5 font-mono text-body-sm text-light-on-surface-variant tabular-nums text-right">+59</td>
+                      <td class="px-gutter-md py-2.5 font-mono text-label-md text-light-secondary tabular-nums text-right">+985</td>
+                    </tr>
+                    <tr>
+                      <td class="px-gutter-md py-2.5 font-label text-label-md text-light-primary">Oct 2026</td>
+                      <td class="px-gutter-md py-2.5 font-mono text-body-sm text-light-on-surface-variant tabular-nums text-right">+212</td>
+                      <td class="px-gutter-md py-2.5 font-mono text-body-sm text-light-on-surface-variant tabular-nums text-right">+47</td>
+                      <td class="px-gutter-md py-2.5 font-mono text-label-md text-light-secondary tabular-nums text-right">+812</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+          </div>
+
+        </div>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggleBtn = document.getElementById('sidebar-toggle-btn');
+      var mobileSidebar = document.getElementById('mobile-sidebar');
+      var toggleIcon = document.getElementById('sidebar-toggle-icon');
+
+      if (toggleBtn && mobileSidebar && toggleIcon) {
+        toggleBtn.addEventListener('click', function () {
+          var isHidden = mobileSidebar.hasAttribute('hidden');
+          if (isHidden) {
+            mobileSidebar.removeAttribute('hidden');
+            toggleBtn.setAttribute('aria-expanded', 'true');
+            toggleIcon.textContent = 'close';
+          } else {
+            mobileSidebar.setAttribute('hidden', '');
+            toggleBtn.setAttribute('aria-expanded', 'false');
+            toggleIcon.textContent = 'menu';
+          }
+        });
+      }
+
+      var profileBtn = document.getElementById('profile-menu-btn');
+      var profileDropdown = document.getElementById('profile-dropdown');
+      if (profileBtn && profileDropdown) {
+        profileBtn.addEventListener('click', function () {
+          var isHidden = profileDropdown.hasAttribute('hidden');
+          if (isHidden) {
+            profileDropdown.removeAttribute('hidden');
+            profileBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            profileDropdown.setAttribute('hidden', '');
+            profileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var notice = document.getElementById('export-notice');
+      var noticeText = document.getElementById('export-notice-text');
+      document.querySelectorAll('[data-export-btn]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var fmt = btn.getAttribute('data-export-btn');
+          noticeText.textContent = 'Prepared ' + fmt + ' export for BIIT Job Fair analytics (' + document.getElementById('date-from').value + ' to ' + document.getElementById('date-to').value + ').';
+          notice.removeAttribute('hidden');
+        });
+      });
+      var applyBtn = document.getElementById('apply-filters-btn');
+      if (applyBtn) {
+        applyBtn.addEventListener('click', function () {
+          noticeText.textContent = 'Analytics updated for ' + document.getElementById('dept-filter').value + ' · ' + document.getElementById('company-filter').value + '.';
+          notice.removeAttribute('hidden');
+        });
+      }
+      var closeNotice = document.getElementById('export-notice-close');
+      if (closeNotice) {
+        closeNotice.addEventListener('click', function () {
+          notice.setAttribute('hidden', '');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
